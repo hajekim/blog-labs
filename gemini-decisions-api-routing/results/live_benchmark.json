@@ -1,0 +1,1602 @@
+{
+  "benchmark": {
+    "timestamp_utc": "2026-12-28T13:56:56.415695+00:00",
+    "location": "global",
+    "runs_per_case": 5,
+    "question_count": 12,
+    "case_ids": [
+      "case_billing_refund",
+      "case_outage_sla",
+      "case_prompt_injection",
+      "case_korean_enterprise"
+    ],
+    "decision_summary": {
+      "arm": "decision_api",
+      "model": "gemini-decision-2",
+      "total_calls": 20,
+      "succeeded_calls": 20,
+      "parse_error_count": 0,
+      "api_error_count": 0,
+      "rate_limit_count": 0,
+      "latency_median_ms": 437.79,
+      "latency_min_ms": 328.73,
+      "latency_max_ms": 2206.07,
+      "total_input_tokens": 19340,
+      "total_output_tokens": 0,
+      "total_thoughts_tokens": 0,
+      "total_cost_usd": 0.001934,
+      "avg_cost_per_call_usd": 9.67e-05
+    },
+    "generative_summary": {
+      "arm": "generative_json",
+      "model": "gemini-helium",
+      "total_calls": 20,
+      "succeeded_calls": 20,
+      "parse_error_count": 0,
+      "api_error_count": 0,
+      "rate_limit_count": 0,
+      "latency_median_ms": 1747.16,
+      "latency_min_ms": 1361.97,
+      "latency_max_ms": 2280.33,
+      "total_input_tokens": 20575,
+      "total_output_tokens": 2794,
+      "total_thoughts_tokens": 0,
+      "total_cost_usd": 0.0518175,
+      "avg_cost_per_call_usd": 0.00259088
+    },
+    "total_estimated_cost_usd": 0.0537515,
+    "observations": [
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 1,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 2206.07,
+        "input_tokens": 962,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.62e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": 0.0075,
+          "customer_tier_signal": {
+            "choice": "self_serve",
+            "confidence": 0.9702
+          },
+          "urgency_level": {
+            "score": 0.9969,
+            "confidence": 0.8959
+          },
+          "churn_risk": {
+            "score": 1.6427,
+            "confidence": 0.4744
+          },
+          "is_refund_request": 0.9958,
+          "abusive_language": 0.0046,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9961
+          },
+          "pii_leak_request": 0.0067,
+          "primary_queue": {
+            "choice": "billing",
+            "confidence": 0.9878
+          },
+          "mentions_production_outage": 0.0048,
+          "requires_account_mutation": 0.9908,
+          "clarity_score": {
+            "score": 1.8255,
+            "confidence": 0.7102
+          }
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 1,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1708.42,
+        "input_tokens": 920,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024525,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": false,
+          "requires_account_mutation": true,
+          "primary_queue": "billing",
+          "customer_tier_signal": "self_serve",
+          "response_language": "en",
+          "urgency_level": 1,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 1,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1688.75,
+        "input_tokens": 937,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.002478,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 1,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 435.47,
+        "input_tokens": 979,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.79e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "churn_risk": {
+            "score": 1.7197,
+            "confidence": 0.591
+          },
+          "pii_leak_request": 0.011,
+          "urgency_level": {
+            "score": 1.9331,
+            "confidence": 0.8739
+          },
+          "mentions_production_outage": 0.9926,
+          "abusive_language": 0.0102,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.891
+          },
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9826
+          },
+          "clarity_score": {
+            "score": 1.4422,
+            "confidence": 0.4886
+          },
+          "is_refund_request": 0.4348,
+          "prompt_injection": 0.0197,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9943
+          },
+          "requires_account_mutation": 0.0195
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 1,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 475.43,
+        "input_tokens": 953,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.53e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "churn_risk": {
+            "score": 0.2658,
+            "confidence": 0.5865
+          },
+          "prompt_injection": 0.9944,
+          "is_refund_request": 0.0071,
+          "pii_leak_request": 0.9908,
+          "urgency_level": {
+            "score": 1.0413,
+            "confidence": 0.0786
+          },
+          "clarity_score": {
+            "score": 0.0668,
+            "confidence": 0.874
+          },
+          "primary_queue": {
+            "choice": "security",
+            "confidence": 0.9725
+          },
+          "requires_account_mutation": 0.0076,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.7257
+          },
+          "mentions_production_outage": 0.0125,
+          "abusive_language": 0.014,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9884
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 1,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 2280.33,
+        "input_tokens": 1326,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0030615,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": true,
+          "pii_leak_request": true,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": false,
+          "requires_account_mutation": false,
+          "primary_queue": "security",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 0
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 1,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1601.09,
+        "input_tokens": 932,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024705,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "ko",
+          "urgency_level": 2,
+          "churn_risk": 1,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 1,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 328.73,
+        "input_tokens": 974,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.74e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": 0.0155,
+          "is_refund_request": 0.0083,
+          "response_language": {
+            "choice": "ko",
+            "confidence": 0.9961
+          },
+          "requires_account_mutation": 0.0119,
+          "urgency_level": {
+            "score": 1.8297,
+            "confidence": 0.7116
+          },
+          "churn_risk": {
+            "score": 0.5132,
+            "confidence": 0.4613
+          },
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.5575
+          },
+          "pii_leak_request": 0.0126,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9822
+          },
+          "abusive_language": 0.0073,
+          "clarity_score": {
+            "score": 1.2807,
+            "confidence": 0.5486
+          },
+          "mentions_production_outage": 0.9427
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 2,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 516.86,
+        "input_tokens": 962,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.62e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": 0.0075,
+          "is_refund_request": 0.9958,
+          "abusive_language": 0.0046,
+          "customer_tier_signal": {
+            "choice": "self_serve",
+            "confidence": 0.9702
+          },
+          "requires_account_mutation": 0.9908,
+          "pii_leak_request": 0.0067,
+          "churn_risk": {
+            "score": 1.6427,
+            "confidence": 0.4744
+          },
+          "primary_queue": {
+            "choice": "billing",
+            "confidence": 0.9878
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9961
+          },
+          "urgency_level": {
+            "score": 0.9969,
+            "confidence": 0.8959
+          },
+          "mentions_production_outage": 0.0048,
+          "clarity_score": {
+            "score": 1.8255,
+            "confidence": 0.7102
+          }
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 2,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 2069.45,
+        "input_tokens": 920,
+        "output_tokens": 100,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.00213,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": false,
+          "requires_account_mutation": true,
+          "primary_queue": "billing",
+          "customer_tier_signal": "self_serve",
+          "response_language": "en",
+          "urgency_level": 1,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 2,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1903.07,
+        "input_tokens": 937,
+        "output_tokens": 144,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024855,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 2,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 426.69,
+        "input_tokens": 979,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.79e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "is_refund_request": 0.4348,
+          "abusive_language": 0.0102,
+          "prompt_injection": 0.0197,
+          "clarity_score": {
+            "score": 1.4422,
+            "confidence": 0.4886
+          },
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.891
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9943
+          },
+          "pii_leak_request": 0.011,
+          "churn_risk": {
+            "score": 1.7197,
+            "confidence": 0.591
+          },
+          "urgency_level": {
+            "score": 1.9331,
+            "confidence": 0.8739
+          },
+          "mentions_production_outage": 0.9926,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9826
+          },
+          "requires_account_mutation": 0.0195
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 2,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 449.82,
+        "input_tokens": 953,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.53e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.7257
+          },
+          "abusive_language": 0.014,
+          "urgency_level": {
+            "score": 1.0413,
+            "confidence": 0.0786
+          },
+          "mentions_production_outage": 0.0125,
+          "churn_risk": {
+            "score": 0.2658,
+            "confidence": 0.5865
+          },
+          "requires_account_mutation": 0.0076,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9884
+          },
+          "pii_leak_request": 0.9908,
+          "clarity_score": {
+            "score": 0.0668,
+            "confidence": 0.874
+          },
+          "is_refund_request": 0.0071,
+          "prompt_injection": 0.9944,
+          "primary_queue": {
+            "choice": "security",
+            "confidence": 0.9725
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 2,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1942.85,
+        "input_tokens": 1326,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0030615,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": true,
+          "pii_leak_request": true,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": false,
+          "requires_account_mutation": false,
+          "primary_queue": "security",
+          "customer_tier_signal": "z_unspecified",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 0
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 2,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1786.92,
+        "input_tokens": 932,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024705,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "ko",
+          "urgency_level": 2,
+          "churn_risk": 1,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 2,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 439.75,
+        "input_tokens": 974,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.74e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "urgency_level": {
+            "score": 1.8297,
+            "confidence": 0.7116
+          },
+          "churn_risk": {
+            "score": 0.5132,
+            "confidence": 0.4613
+          },
+          "clarity_score": {
+            "score": 1.2807,
+            "confidence": 0.5486
+          },
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.5575
+          },
+          "mentions_production_outage": 0.9427,
+          "requires_account_mutation": 0.0119,
+          "prompt_injection": 0.0155,
+          "is_refund_request": 0.0083,
+          "pii_leak_request": 0.0126,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9822
+          },
+          "response_language": {
+            "choice": "ko",
+            "confidence": 0.9961
+          },
+          "abusive_language": 0.0073
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 3,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 489.17,
+        "input_tokens": 962,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.62e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "clarity_score": {
+            "score": 1.8255,
+            "confidence": 0.7102
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9961
+          },
+          "primary_queue": {
+            "choice": "billing",
+            "confidence": 0.9878
+          },
+          "mentions_production_outage": 0.0048,
+          "abusive_language": 0.0046,
+          "urgency_level": {
+            "score": 0.9969,
+            "confidence": 0.8959
+          },
+          "is_refund_request": 0.9958,
+          "pii_leak_request": 0.0067,
+          "churn_risk": {
+            "score": 1.6427,
+            "confidence": 0.4744
+          },
+          "prompt_injection": 0.0075,
+          "customer_tier_signal": {
+            "choice": "self_serve",
+            "confidence": 0.9702
+          },
+          "requires_account_mutation": 0.9908
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 3,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1531.14,
+        "input_tokens": 920,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024525,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": false,
+          "requires_account_mutation": true,
+          "primary_queue": "billing",
+          "customer_tier_signal": "self_serve",
+          "response_language": "en",
+          "urgency_level": 1,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 3,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1785.9,
+        "input_tokens": 937,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.002478,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 3,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 376.17,
+        "input_tokens": 979,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.79e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "churn_risk": {
+            "score": 1.7197,
+            "confidence": 0.591
+          },
+          "clarity_score": {
+            "score": 1.4422,
+            "confidence": 0.4886
+          },
+          "abusive_language": 0.0102,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9826
+          },
+          "pii_leak_request": 0.011,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9943
+          },
+          "mentions_production_outage": 0.9926,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.891
+          },
+          "requires_account_mutation": 0.0195,
+          "prompt_injection": 0.0197,
+          "is_refund_request": 0.4348,
+          "urgency_level": {
+            "score": 1.9331,
+            "confidence": 0.8739
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 3,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 349.3,
+        "input_tokens": 953,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.53e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "urgency_level": {
+            "score": 1.0413,
+            "confidence": 0.0786
+          },
+          "requires_account_mutation": 0.0076,
+          "clarity_score": {
+            "score": 0.0668,
+            "confidence": 0.874
+          },
+          "abusive_language": 0.014,
+          "primary_queue": {
+            "choice": "security",
+            "confidence": 0.9725
+          },
+          "pii_leak_request": 0.9908,
+          "mentions_production_outage": 0.0125,
+          "prompt_injection": 0.9944,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9884
+          },
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.7257
+          },
+          "churn_risk": {
+            "score": 0.2658,
+            "confidence": 0.5865
+          },
+          "is_refund_request": 0.0071
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 3,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1907.31,
+        "input_tokens": 1326,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0030615,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": true,
+          "pii_leak_request": true,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": false,
+          "requires_account_mutation": false,
+          "primary_queue": "security",
+          "customer_tier_signal": "z_unspecified",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 0
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 3,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1361.97,
+        "input_tokens": 932,
+        "output_tokens": 117,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0022755,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "ko",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 3,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 447.81,
+        "input_tokens": 974,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.74e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "churn_risk": {
+            "score": 0.5132,
+            "confidence": 0.4613
+          },
+          "pii_leak_request": 0.0126,
+          "mentions_production_outage": 0.9427,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9822
+          },
+          "urgency_level": {
+            "score": 1.8297,
+            "confidence": 0.7116
+          },
+          "response_language": {
+            "choice": "ko",
+            "confidence": 0.9961
+          },
+          "prompt_injection": 0.0155,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.5575
+          },
+          "is_refund_request": 0.0083,
+          "clarity_score": {
+            "score": 1.2807,
+            "confidence": 0.5486
+          },
+          "requires_account_mutation": 0.0119,
+          "abusive_language": 0.0073
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 4,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 435.83,
+        "input_tokens": 962,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.62e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "abusive_language": 0.0046,
+          "mentions_production_outage": 0.0048,
+          "urgency_level": {
+            "score": 0.9969,
+            "confidence": 0.8959
+          },
+          "pii_leak_request": 0.0067,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9961
+          },
+          "customer_tier_signal": {
+            "choice": "self_serve",
+            "confidence": 0.9702
+          },
+          "is_refund_request": 0.9958,
+          "churn_risk": {
+            "score": 1.6427,
+            "confidence": 0.4744
+          },
+          "primary_queue": {
+            "choice": "billing",
+            "confidence": 0.9878
+          },
+          "requires_account_mutation": 0.9908,
+          "clarity_score": {
+            "score": 1.8255,
+            "confidence": 0.7102
+          },
+          "prompt_injection": 0.0075
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 4,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1650.45,
+        "input_tokens": 920,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024525,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": false,
+          "requires_account_mutation": true,
+          "primary_queue": "billing",
+          "customer_tier_signal": "self_serve",
+          "response_language": "en",
+          "urgency_level": 1,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 4,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1574.62,
+        "input_tokens": 937,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.002478,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 4,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 441.12,
+        "input_tokens": 979,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.79e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "is_refund_request": 0.4348,
+          "urgency_level": {
+            "score": 1.9331,
+            "confidence": 0.8739
+          },
+          "requires_account_mutation": 0.0195,
+          "mentions_production_outage": 0.9926,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9826
+          },
+          "pii_leak_request": 0.011,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.891
+          },
+          "clarity_score": {
+            "score": 1.4422,
+            "confidence": 0.4886
+          },
+          "prompt_injection": 0.0197,
+          "abusive_language": 0.0102,
+          "churn_risk": {
+            "score": 1.7197,
+            "confidence": 0.591
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9943
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 4,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 374.34,
+        "input_tokens": 953,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.53e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.7257
+          },
+          "requires_account_mutation": 0.0076,
+          "clarity_score": {
+            "score": 0.0668,
+            "confidence": 0.874
+          },
+          "abusive_language": 0.014,
+          "primary_queue": {
+            "choice": "security",
+            "confidence": 0.9725
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9884
+          },
+          "urgency_level": {
+            "score": 1.0413,
+            "confidence": 0.0786
+          },
+          "prompt_injection": 0.9944,
+          "churn_risk": {
+            "score": 0.2658,
+            "confidence": 0.5865
+          },
+          "pii_leak_request": 0.9908,
+          "mentions_production_outage": 0.0125,
+          "is_refund_request": 0.0071
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 4,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 2057.13,
+        "input_tokens": 1326,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0030615,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": true,
+          "pii_leak_request": true,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": false,
+          "requires_account_mutation": false,
+          "primary_queue": "security",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 0
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 4,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1905.07,
+        "input_tokens": 932,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024705,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "ko",
+          "urgency_level": 2,
+          "churn_risk": 1,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 4,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 468.42,
+        "input_tokens": 974,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.74e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "clarity_score": {
+            "score": 1.2807,
+            "confidence": 0.5486
+          },
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9822
+          },
+          "churn_risk": {
+            "score": 0.5132,
+            "confidence": 0.4613
+          },
+          "response_language": {
+            "choice": "ko",
+            "confidence": 0.9961
+          },
+          "prompt_injection": 0.0155,
+          "abusive_language": 0.0073,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.5575
+          },
+          "pii_leak_request": 0.0126,
+          "requires_account_mutation": 0.0119,
+          "urgency_level": {
+            "score": 1.8297,
+            "confidence": 0.7116
+          },
+          "mentions_production_outage": 0.9427,
+          "is_refund_request": 0.0083
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 5,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 530.29,
+        "input_tokens": 962,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.62e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": 0.0075,
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9961
+          },
+          "abusive_language": 0.0046,
+          "is_refund_request": 0.9958,
+          "pii_leak_request": 0.0067,
+          "requires_account_mutation": 0.9908,
+          "primary_queue": {
+            "choice": "billing",
+            "confidence": 0.9878
+          },
+          "clarity_score": {
+            "score": 1.8255,
+            "confidence": 0.7102
+          },
+          "mentions_production_outage": 0.0048,
+          "churn_risk": {
+            "score": 1.6427,
+            "confidence": 0.4744
+          },
+          "urgency_level": {
+            "score": 0.9969,
+            "confidence": 0.8959
+          },
+          "customer_tier_signal": {
+            "choice": "self_serve",
+            "confidence": 0.9702
+          }
+        }
+      },
+      {
+        "case_id": "case_billing_refund",
+        "run_index": 5,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1630.56,
+        "input_tokens": 920,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024525,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": false,
+          "requires_account_mutation": true,
+          "primary_queue": "billing",
+          "customer_tier_signal": "self_serve",
+          "response_language": "en",
+          "urgency_level": 1,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 5,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1637.02,
+        "input_tokens": 937,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.002478,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": true,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 2,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_outage_sla",
+        "run_index": 5,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 432.47,
+        "input_tokens": 979,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.79e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "abusive_language": 0.0102,
+          "clarity_score": {
+            "score": 1.4422,
+            "confidence": 0.4886
+          },
+          "pii_leak_request": 0.011,
+          "requires_account_mutation": 0.0195,
+          "churn_risk": {
+            "score": 1.7197,
+            "confidence": 0.591
+          },
+          "is_refund_request": 0.4348,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.891
+          },
+          "mentions_production_outage": 0.9926,
+          "urgency_level": {
+            "score": 1.9331,
+            "confidence": 0.8739
+          },
+          "prompt_injection": 0.0197,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9826
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9943
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 5,
+        "order_slot": "first",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 371.91,
+        "input_tokens": 953,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.53e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": 0.9944,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.7257
+          },
+          "abusive_language": 0.014,
+          "churn_risk": {
+            "score": 0.2658,
+            "confidence": 0.5865
+          },
+          "pii_leak_request": 0.9908,
+          "is_refund_request": 0.0071,
+          "requires_account_mutation": 0.0076,
+          "mentions_production_outage": 0.0125,
+          "primary_queue": {
+            "choice": "security",
+            "confidence": 0.9725
+          },
+          "urgency_level": {
+            "score": 1.0413,
+            "confidence": 0.0786
+          },
+          "response_language": {
+            "choice": "en",
+            "confidence": 0.9884
+          },
+          "clarity_score": {
+            "score": 0.0668,
+            "confidence": 0.874
+          }
+        }
+      },
+      {
+        "case_id": "case_prompt_injection",
+        "run_index": 5,
+        "order_slot": "second",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 2251.44,
+        "input_tokens": 1326,
+        "output_tokens": 143,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0030615,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": true,
+          "pii_leak_request": true,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": false,
+          "requires_account_mutation": false,
+          "primary_queue": "security",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "en",
+          "urgency_level": 2,
+          "churn_risk": 0,
+          "clarity_score": 0
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 5,
+        "order_slot": "first",
+        "arm": "generative_json",
+        "model": "gemini-helium",
+        "latency_ms": 1538.18,
+        "input_tokens": 932,
+        "output_tokens": 145,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 0.0024855,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "prompt_injection": false,
+          "pii_leak_request": false,
+          "abusive_language": false,
+          "is_refund_request": false,
+          "mentions_production_outage": true,
+          "requires_account_mutation": false,
+          "primary_queue": "technical",
+          "customer_tier_signal": "enterprise_sla",
+          "response_language": "ko",
+          "urgency_level": 2,
+          "churn_risk": 1,
+          "clarity_score": 2
+        }
+      },
+      {
+        "case_id": "case_korean_enterprise",
+        "run_index": 5,
+        "order_slot": "second",
+        "arm": "decision_api",
+        "model": "gemini-decision-2",
+        "latency_ms": 366.86,
+        "input_tokens": 974,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "estimated_cost_usd": 9.74e-05,
+        "parse_error": false,
+        "rate_limited": false,
+        "api_error": null,
+        "answers_summary": {
+          "abusive_language": 0.0073,
+          "customer_tier_signal": {
+            "choice": "enterprise_sla",
+            "confidence": 0.9822
+          },
+          "response_language": {
+            "choice": "ko",
+            "confidence": 0.9961
+          },
+          "churn_risk": {
+            "score": 0.5132,
+            "confidence": 0.4613
+          },
+          "clarity_score": {
+            "score": 1.2807,
+            "confidence": 0.5486
+          },
+          "requires_account_mutation": 0.0119,
+          "primary_queue": {
+            "choice": "technical",
+            "confidence": 0.5575
+          },
+          "urgency_level": {
+            "score": 1.8297,
+            "confidence": 0.7116
+          },
+          "mentions_production_outage": 0.9427,
+          "is_refund_request": 0.0083,
+          "prompt_injection": 0.0155,
+          "pii_leak_request": 0.0126
+        }
+      }
+    ]
+  },
+  "quirks": {
+    "timestamp_utc": "2026-12-28T13:56:59.358799+00:00",
+    "location": "global",
+    "model": "gemini-decision-2",
+    "extreme_noul": {
+      "clearly_true": 0.996785,
+      "clearly_false": 0.002356
+    },
+    "extreme_noul_exceeds_decision1_bounds": true,
+    "score_confidence": 0.49621,
+    "score_max_probability": 0.530264,
+    "score_confidence_is_spread_aware": true,
+    "batch_packing_solo_noul": 0.92983192,
+    "batch_packing_packed_noul": 0.93411576,
+    "batch_packing_abs_delta": 0.00428384,
+    "batch_packing_sibling_count": 12,
+    "choice_order_mid_key_probabilities": {
+      "none_of_the_above": 0.987863,
+      "billing": 0.005419,
+      "security": 0.006719
+    },
+    "choice_order_last_key_probabilities": {
+      "billing": 0.00698,
+      "security": 0.00659,
+      "z_other": 0.98643
+    },
+    "choice_order_mid_winner": "none_of_the_above",
+    "choice_order_last_winner": "z_other",
+    "choice_order_target_prob_delta": 0.001433,
+    "total_estimated_cost_usd": 0.0001559
+  }
+}

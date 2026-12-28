@@ -1,0 +1,18 @@
+[project]
+name = "gemini-decisions-api-routing"
+version = "0.1.0"
+description = "Reader-reproducible live benchmark and quirk verification lab for Gemini Decisions API (gemini-decision-2) zero-output routing, guardrails, and rubric evaluation."
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=3.2.0",
+    "pydantic>=2.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
