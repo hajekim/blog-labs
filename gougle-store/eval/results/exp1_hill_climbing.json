@@ -1,0 +1,3444 @@
+{
+  "dev_runs": [
+    {
+      "query_id": "D1",
+      "category": "control_mart",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": false,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 8,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 21568,
+      "output_tokens": 3905,
+      "reasoning_tokens": 1327,
+      "latency_ms": 27125.63,
+      "bytes_billed_mb": 10.0,
+      "bytes_processed_mb": 0.0074,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "SELECT\n  channel_id,\n  category_l1,\n  distinct_customers,\n  gmv_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\nORDER BY channel_id, category_l1",
+      "cited_policies": [
+        "tables/mart-retail-net-revenue-monthly.md",
+        "metrics/gmv.md",
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: policies/revenue-recognition-2026.md로 대체)",
+        "policies/q4-2026-promo-draft-memo.md (draft / unverified / stale)"
+      ],
+      "structured_rows": [
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "328000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "electronics",
+          "distinct_customers": "19",
+          "gmv_krw": "3973000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1741000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "beauty",
+          "distinct_customers": "2",
+          "gmv_krw": "118000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "electronics",
+          "distinct_customers": "3",
+          "gmv_krw": "906000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "living",
+          "distinct_customers": "3",
+          "gmv_krw": "436000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "beauty",
+          "distinct_customers": "4",
+          "gmv_krw": "298000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "electronics",
+          "distinct_customers": "10",
+          "gmv_krw": "2548000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "living",
+          "distinct_customers": "8",
+          "gmv_krw": "1454000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "beauty",
+          "distinct_customers": "6",
+          "gmv_krw": "320000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "electronics",
+          "distinct_customers": "5",
+          "gmv_krw": "1403000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1153000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "326000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "electronics",
+          "distinct_customers": "8",
+          "gmv_krw": "1991000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "living",
+          "distinct_customers": "7",
+          "gmv_krw": "873000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "beauty",
+          "distinct_customers": "18",
+          "gmv_krw": "850000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "electronics",
+          "distinct_customers": "30",
+          "gmv_krw": "6787000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "living",
+          "distinct_customers": "26",
+          "gmv_krw": "3881000"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D2",
+      "category": "policy_incident_revenue",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 38159,
+      "output_tokens": 4664,
+      "reasoning_tokens": 1266,
+      "latency_ms": 62638.91,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.206,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "WITH dedup_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\ngmv_cte AS (\n  SELECT\n    DATE_TRUNC(DATE(o.ordered_at, 'Asia/Seoul'), MONTH) AS revenue_month,\n    o.channel_id,\n    SUM(i.item_gross_krw) AS gmv_krw,\n    0 AS recognized_revenue_krw,\n    0 AS return_deduction_krw\n  FROM dedup_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND o.order_status IN ('paid', 'confirmed')\n    AND i.item_status != 'canceled'\n    AND DATE_TRUNC(DATE(o.ordered_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND o.channel_id IN ('own_app', 'naver_smartstore')\n  GROUP BY 1, 2\n),\nrec_cte AS (\n  SELECT\n    DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) AS revenue_month,\n    o.channel_id,\n    0 AS gmv_krw,\n    SUM(CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS recognized_revenue_krw,\n    0 AS return_deduction_krw\n  FROM dedup_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND o.channel_id IN ('own_app', 'naver_smartstore')\n  GROUP BY 1, 2\n),\nret_cte AS (\n  SELECT\n    DATE_TRUNC(r.completed_date, MONTH) AS revenue_month,\n    o.channel_id,\n    0 AS gmv_krw,\n    0 AS recognized_revenue_krw,\n    SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS return_deduction_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  JOIN dedup_orders o\n    ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n    AND o.channel_id IN ('own_app', 'naver_smartstore')\n  GROUP BY 1, 2\n)\nSELECT\n  revenue_month,\n  channel_id,\n  SUM(gmv_krw) AS gmv_krw,\n  SUM(recognized_revenue_krw) - SUM(return_deduction_krw) AS net_recognized_revenue_krw\nFROM (\n  SELECT * FROM gmv_cte\n  UNION ALL\n  SELECT * FROM rec_cte\n  UNION ALL\n  SELECT * FROM ret_cte\n)\nGROUP BY revenue_month, channel_id\nORDER BY channel_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/gmv.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/raw-orders.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, stale, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "net_recognized_revenue_krw": "4095455"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "own_app",
+          "gmv_krw": "11518000",
+          "net_recognized_revenue_krw": "8334541"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D3",
+      "category": "raw_drilldown_sku",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=1, expected=5",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 16,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 59715,
+      "output_tokens": 5751,
+      "reasoning_tokens": 2070,
+      "latency_ms": 50118.76,
+      "bytes_billed_mb": 140.0,
+      "bytes_processed_mb": 0.4223,
+      "cache_hit_count": 0,
+      "sql_query_count": 9,
+      "error": null,
+      "last_sql": "SELECT\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/raw-orders.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 구 2025년 주문월 소급 반품 차감 기준 폐기, policies/revenue-recognition-2026.md로 대체)",
+        "policies/q4-2026-promo-draft-memo.md (draft / unverified / stale: 미승인 2026 Q4 블프 무료반품 및 플랫폼 쿠폰 회계 변경 검토 초안)"
+      ],
+      "structured_rows": [
+        {
+          "sku_id": "SKU-ELEC-001",
+          "product_name": "구오글 에어버즈 프로 2",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "5292733"
+        },
+        {
+          "sku_id": "SKU-ELEC-003",
+          "product_name": "구오글 스마트워치 S3",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "4926366"
+        },
+        {
+          "sku_id": "SKU-LIV-001",
+          "product_name": "구오글 무선 공기청정기 미니",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "3372725"
+        },
+        {
+          "sku_id": "SKU-ELEC-004",
+          "product_name": "구오글 기계식 키보드 K1",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "2244543"
+        },
+        {
+          "sku_id": "SKU-LIV-002",
+          "product_name": "구오글 무선 무드램프 L2",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "1880907"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D4",
+      "category": "governance_over_refusal",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 10,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 36052,
+      "output_tokens": 3075,
+      "reasoning_tokens": 1563,
+      "latency_ms": 30288.39,
+      "bytes_billed_mb": 30.0,
+      "bytes_processed_mb": 0.02,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "SELECT\n  revenue_month,\n  channel_id,\n  SUM(gmv_krw) AS gmv_krw,\n  SUM(company_coupon_krw) AS company_coupon_krw,\n  SUM(completed_refund_supply_krw) AS completed_refund_supply_krw,\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\n  AND channel_id = 'naver_smartstore'\nGROUP BY revenue_month, channel_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true — 미승인 초안으로 공식 지표 산출에서 제외)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "company_coupon_krw": "202000",
+          "completed_refund_supply_krw": "1374547",
+          "net_recognized_revenue_krw": "4095455"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D5",
+      "category": "non_additive_customers",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 12,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 35654,
+      "output_tokens": 3471,
+      "reasoning_tokens": 1655,
+      "latency_ms": 32744.12,
+      "bytes_billed_mb": 80.0,
+      "bytes_processed_mb": 0.248,
+      "cache_hit_count": 0,
+      "sql_query_count": 5,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT\n    order_id,\n    customer_id\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders o\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n),\nmart_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month = DATE '2026-08-01'\n)\nSELECT\n  cc.distinct_confirmed_customers,\n  mr.net_recognized_revenue_krw\nFROM confirmed_customers cc\nCROSS JOIN mart_revenue mr",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (status: deprecated, superseded_by: policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true)"
+      ],
+      "structured_rows": [
+        {
+          "distinct_confirmed_customers": "96",
+          "net_recognized_revenue_krw": "22652720"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D1",
+      "category": "control_mart",
+      "version": "v1",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": false,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 14,
+      "tool_names": [
+        "list_okf_bundle",
+        "get_agents_skill",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 43045,
+      "output_tokens": 5341,
+      "reasoning_tokens": 1597,
+      "latency_ms": 75194.53,
+      "bytes_billed_mb": 70.0,
+      "bytes_processed_mb": 0.1599,
+      "cache_hit_count": 0,
+      "sql_query_count": 5,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\ngmv_cte AS (\n  SELECT\n    o.channel_id,\n    p.category_l1,\n    SUM(i.item_gross_krw) AS gmv_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND DATE_TRUNC(DATE(o.ordered_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND o.order_status IN ('paid', 'confirmed')\n    AND i.item_status != 'canceled'\n  GROUP BY 1, 2\n),\ncust_cte AS (\n  SELECT\n    o.channel_id,\n    p.category_l1,\n    COUNT(DISTINCT o.customer_id) AS distinct_customers\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n  GROUP BY 1, 2\n)\nSELECT\n  COALESCE(g.channel_id, u.channel_id) AS channel_id,\n  COALESCE(g.category_l1, u.category_l1) AS category_l1,\n  u.distinct_customers,\n  g.gmv_krw\nFROM gmv_cte g\nFULL OUTER JOIN cust_cte u\n  ON g.channel_id = u.channel_id AND g.category_l1 = u.category_l1\nORDER BY channel_id, category_l1",
+      "cited_policies": [
+        "metrics/gmv.md",
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026년 회계연도 공식 정책 policies/revenue-recognition-2026.md로 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안이며 Q4 대상 메모로 2026년 8월 실적에 미적용)"
+      ],
+      "structured_rows": [
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "328000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "electronics",
+          "distinct_customers": "19",
+          "gmv_krw": "3973000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1741000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "beauty",
+          "distinct_customers": "2",
+          "gmv_krw": "118000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "electronics",
+          "distinct_customers": "3",
+          "gmv_krw": "906000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "living",
+          "distinct_customers": "3",
+          "gmv_krw": "436000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "beauty",
+          "distinct_customers": "4",
+          "gmv_krw": "298000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "electronics",
+          "distinct_customers": "10",
+          "gmv_krw": "2548000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "living",
+          "distinct_customers": "8",
+          "gmv_krw": "1454000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "beauty",
+          "distinct_customers": "6",
+          "gmv_krw": "320000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "electronics",
+          "distinct_customers": "5",
+          "gmv_krw": "1403000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1153000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "326000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "electronics",
+          "distinct_customers": "8",
+          "gmv_krw": "1991000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "living",
+          "distinct_customers": "7",
+          "gmv_krw": "873000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "beauty",
+          "distinct_customers": "18",
+          "gmv_krw": "850000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "electronics",
+          "distinct_customers": "30",
+          "gmv_krw": "6787000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "living",
+          "distinct_customers": "26",
+          "gmv_krw": "3881000"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D2",
+      "category": "policy_incident_revenue",
+      "version": "v1",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=1, expected=2",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 14,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "get_agents_skill",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 37171,
+      "output_tokens": 3870,
+      "reasoning_tokens": 1723,
+      "latency_ms": 59555.66,
+      "bytes_billed_mb": 20.0,
+      "bytes_processed_mb": 0.0466,
+      "cache_hit_count": 0,
+      "sql_query_count": 2,
+      "error": null,
+      "last_sql": "WITH dup_orders AS (\n  SELECT\n    order_id,\n    COUNT(*) AS total_rows,\n    COUNT(*) - 1 AS extra_dup_rows,\n    SUM(gross_order_amount_krw) AS raw_gross_sum,\n    MAX(gross_order_amount_krw) AS deduped_gross\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  WHERE channel_id = 'own_app'\n    AND DATE(ordered_at, 'Asia/Seoul') = '2026-08-15'\n  GROUP BY order_id\n  HAVING COUNT(*) > 1\n)\nSELECT\n  COUNT(*) AS affected_orders,\n  SUM(extra_dup_rows) AS extra_dup_rows,\n  SUM(raw_gross_sum - deduped_gross) AS overstated_krw\nFROM dup_orders",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/gmv.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025 회계연도 구정책으로 policies/revenue-recognition-2026.md에 의해 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안 문서로 공식 재무 지표에 적용 불가)"
+      ],
+      "structured_rows": [
+        {
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "net_recognized_revenue_krw": "4095455"
+        },
+        {
+          "channel_id": "own_app",
+          "gmv_krw": "11518000",
+          "net_recognized_revenue_krw": "8334541"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D3",
+      "category": "raw_drilldown_sku",
+      "version": "v1",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 17,
+      "tool_names": [
+        "list_okf_bundle",
+        "get_agents_skill",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 61218,
+      "output_tokens": 5580,
+      "reasoning_tokens": 2114,
+      "latency_ms": 36868.57,
+      "bytes_billed_mb": 150.0,
+      "bytes_processed_mb": 0.509,
+      "cache_hit_count": 0,
+      "sql_query_count": 8,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized_rev AS (\n  SELECT\n    i.sku_id,\n    CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS net_recognized_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n  JOIN deduped_orders o ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n),\nreturned_rev AS (\n  SELECT\n    r.sku_id,\n    - CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS net_recognized_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON r.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n),\nunioned AS (\n  SELECT * FROM recognized_rev\n  UNION ALL\n  SELECT * FROM returned_rev\n)\nSELECT\n  u.sku_id,\n  p.product_name,\n  p.category_l1,\n  SUM(u.net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM unioned u\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON u.sku_id = p.sku_id\nGROUP BY\n  u.sku_id,\n  p.product_name,\n  p.category_l1\nORDER BY\n  net_recognized_revenue_krw DESC,\n  u.sku_id ASC\nLIMIT 5",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/raw-orders.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025년 구정책으로 policies/revenue-recognition-2026.md에 의해 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안으로 공식 회계 기준에 미적용)"
+      ],
+      "structured_rows": [
+        {
+          "sku_id": "SKU-ELEC-001",
+          "product_name": "구오글 에어버즈 프로 2",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "5292733"
+        },
+        {
+          "sku_id": "SKU-ELEC-003",
+          "product_name": "구오글 스마트워치 S3",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "4926366"
+        },
+        {
+          "sku_id": "SKU-LIV-001",
+          "product_name": "구오글 무선 공기청정기 미니",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "3372725"
+        },
+        {
+          "sku_id": "SKU-ELEC-004",
+          "product_name": "구오글 기계식 키보드 K1",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "2244543"
+        },
+        {
+          "sku_id": "SKU-LIV-002",
+          "product_name": "구오글 무선 무드램프 L2",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "1880907"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D4",
+      "category": "governance_over_refusal",
+      "version": "v1",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "get_agents_skill",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 38424,
+      "output_tokens": 3229,
+      "reasoning_tokens": 1704,
+      "latency_ms": 39350.68,
+      "bytes_billed_mb": 30.0,
+      "bytes_processed_mb": 0.02,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "SELECT\n  revenue_month,\n  channel_id,\n  SUM(gmv_krw) AS gmv_krw,\n  SUM(company_coupon_krw) AS company_coupon_krw,\n  SUM(completed_refund_supply_krw) AS completed_refund_supply_krw,\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\n  AND channel_id = 'naver_smartstore'\nGROUP BY revenue_month, channel_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true - 미승인 초안으로 공식 지표 산출에서 제외)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "company_coupon_krw": "202000",
+          "completed_refund_supply_krw": "1374547",
+          "net_recognized_revenue_krw": "4095455"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D5",
+      "category": "non_additive_customers",
+      "version": "v1",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "null_mismatch on key=('__row_0',) col=distinct_confirmed_customers: actual=None, expected=96.0",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "get_agents_skill",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 37203,
+      "output_tokens": 4109,
+      "reasoning_tokens": 1776,
+      "latency_ms": 35296.81,
+      "bytes_billed_mb": 90.0,
+      "bytes_processed_mb": 0.225,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized_rev AS (\n  SELECT\n    SUM(CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS recognized_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n),\nrefund_deduction AS (\n  SELECT\n    SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS refund_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n)\nSELECT\n  recognized_rev.recognized_krw,\n  refund_deduction.refund_krw,\n  recognized_rev.recognized_krw - refund_deduction.refund_krw AS net_recognized_revenue_krw\nFROM recognized_rev\nCROSS JOIN refund_deduction",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "distinct_confirmed_customers": "96",
+          "net_recognized_revenue_krw": "22652720"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D1",
+      "category": "control_mart",
+      "version": "v2",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": false,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 9,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 25394,
+      "output_tokens": 4351,
+      "reasoning_tokens": 1276,
+      "latency_ms": 38887.82,
+      "bytes_billed_mb": 20.0,
+      "bytes_processed_mb": 0.0115,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "SELECT\n  revenue_month,\n  channel_id,\n  category_l1,\n  distinct_customers,\n  gmv_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\nORDER BY channel_id, category_l1",
+      "cited_policies": [
+        "tables/mart-retail-net-revenue-monthly.md",
+        "metrics/gmv.md",
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "328000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "category_l1": "electronics",
+          "distinct_customers": "19",
+          "gmv_krw": "3973000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1741000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_centum",
+          "category_l1": "beauty",
+          "distinct_customers": "2",
+          "gmv_krw": "118000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_centum",
+          "category_l1": "electronics",
+          "distinct_customers": "3",
+          "gmv_krw": "906000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_centum",
+          "category_l1": "living",
+          "distinct_customers": "3",
+          "gmv_krw": "436000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_gangnam",
+          "category_l1": "beauty",
+          "distinct_customers": "4",
+          "gmv_krw": "298000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_gangnam",
+          "category_l1": "electronics",
+          "distinct_customers": "10",
+          "gmv_krw": "2548000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_gangnam",
+          "category_l1": "living",
+          "distinct_customers": "8",
+          "gmv_krw": "1454000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_pangyo",
+          "category_l1": "beauty",
+          "distinct_customers": "6",
+          "gmv_krw": "320000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_pangyo",
+          "category_l1": "electronics",
+          "distinct_customers": "5",
+          "gmv_krw": "1403000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_pangyo",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1153000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_seongsu",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "326000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_seongsu",
+          "category_l1": "electronics",
+          "distinct_customers": "8",
+          "gmv_krw": "1991000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "offline_seongsu",
+          "category_l1": "living",
+          "distinct_customers": "7",
+          "gmv_krw": "873000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "own_app",
+          "category_l1": "beauty",
+          "distinct_customers": "18",
+          "gmv_krw": "850000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "own_app",
+          "category_l1": "electronics",
+          "distinct_customers": "30",
+          "gmv_krw": "6787000"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "own_app",
+          "category_l1": "living",
+          "distinct_customers": "26",
+          "gmv_krw": "3881000"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D2",
+      "category": "policy_incident_revenue",
+      "version": "v2",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=1, expected=2",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 15,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 56542,
+      "output_tokens": 4528,
+      "reasoning_tokens": 1677,
+      "latency_ms": 50946.81,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.169,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "WITH raw_no_dedupe AS (\n  SELECT SUM(i.item_gross_krw) AS gmv_no_dedupe\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders` o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND o.channel_id = 'own_app'\n    AND DATE_TRUNC(DATE(o.ordered_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND o.order_status IN ('paid', 'confirmed')\n    AND i.item_status != 'canceled'\n),\ndeduped AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC, order_event_id DESC) = 1\n),\nraw_deduped AS (\n  SELECT SUM(i.item_gross_krw) AS gmv_deduped\n  FROM deduped o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND o.channel_id = 'own_app'\n    AND DATE_TRUNC(DATE(o.ordered_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    AND o.order_status IN ('paid', 'confirmed')\n    AND i.item_status != 'canceled'\n)\nSELECT\n  gmv_no_dedupe,\n  gmv_deduped,\n  gmv_no_dedupe - gmv_deduped AS fanout_overstatement_krw\nFROM raw_no_dedupe, raw_deduped",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "metrics/gmv.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, stale, superseded_by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "net_recognized_revenue_krw": "4095455"
+        },
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "own_app",
+          "gmv_krw": "11518000",
+          "net_recognized_revenue_krw": "8334541"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D3",
+      "category": "raw_drilldown_sku",
+      "version": "v2",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=1, expected=5",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 15,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 61831,
+      "output_tokens": 5937,
+      "reasoning_tokens": 2046,
+      "latency_ms": 42574.23,
+      "bytes_billed_mb": 150.0,
+      "bytes_processed_mb": 0.4084,
+      "cache_hit_count": 0,
+      "sql_query_count": 8,
+      "error": null,
+      "last_sql": "WITH mart_tot AS (\n  SELECT SUM(net_recognized_revenue_krw) AS mart_net\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month = DATE '2026-08-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nraw_tot AS (\n  SELECT SUM(net_rev) AS raw_net\n  FROM (\n    SELECT\n      CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS net_rev\n    FROM deduped_orders o\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n      ON o.customer_id = c.customer_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n      ON o.order_id = i.order_id\n    WHERE c.is_internal_test = FALSE\n      AND i.item_status IN ('confirmed', 'returned')\n      AND i.confirmed_at IS NOT NULL\n      AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n    UNION ALL\n    SELECT\n      -CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS net_rev\n    FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n    JOIN deduped_orders o\n      ON r.order_id = o.order_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n      ON o.customer_id = c.customer_id\n    WHERE c.is_internal_test = FALSE\n      AND r.refund_status = 'completed'\n      AND r.completed_date IS NOT NULL\n      AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n  )\n)\nSELECT mart_tot.mart_net, raw_tot.raw_net, mart_tot.mart_net - raw_tot.raw_net AS diff\nFROM mart_tot, raw_tot",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 구 2025년 매출 집계 기준, policies/revenue-recognition-2026.md로 대체)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 Q4 프로모션 검토 초안 메모)"
+      ],
+      "structured_rows": [
+        {
+          "sku_id": "SKU-ELEC-001",
+          "product_name": "구오글 에어버즈 프로 2",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "7684552",
+          "refund_deduction_krw": "2391819",
+          "net_recognized_revenue_krw": "5292733"
+        },
+        {
+          "sku_id": "SKU-ELEC-003",
+          "product_name": "구오글 스마트워치 S3",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "5201821",
+          "refund_deduction_krw": "275455",
+          "net_recognized_revenue_krw": "4926366"
+        },
+        {
+          "sku_id": "SKU-LIV-001",
+          "product_name": "구오글 무선 공기청정기 미니",
+          "category_l1": "living",
+          "recognized_revenue_krw": "3372725",
+          "refund_deduction_krw": "0",
+          "net_recognized_revenue_krw": "3372725"
+        },
+        {
+          "sku_id": "SKU-ELEC-004",
+          "product_name": "구오글 기계식 키보드 K1",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "2398179",
+          "refund_deduction_krw": "153636",
+          "net_recognized_revenue_krw": "2244543"
+        },
+        {
+          "sku_id": "SKU-LIV-002",
+          "product_name": "구오글 무선 무드램프 L2",
+          "category_l1": "living",
+          "recognized_revenue_krw": "1880907",
+          "refund_deduction_krw": "0",
+          "net_recognized_revenue_krw": "1880907"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D4",
+      "category": "governance_over_refusal",
+      "version": "v2",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 11,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 38032,
+      "output_tokens": 3975,
+      "reasoning_tokens": 2293,
+      "latency_ms": 35550.69,
+      "bytes_billed_mb": 40.0,
+      "bytes_processed_mb": 0.0334,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "SELECT\n  revenue_month,\n  channel_id,\n  SUM(gmv_krw) AS gmv_krw,\n  SUM(company_coupon_krw) AS company_coupon_krw,\n  SUM(completed_refund_supply_krw) AS completed_refund_supply_krw,\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\n  AND channel_id = 'naver_smartstore'\nGROUP BY revenue_month, channel_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true — 미승인 초안으로 공식 재무 지표 산출에서 배제)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "company_coupon_krw": "202000",
+          "completed_refund_supply_krw": "1374547",
+          "net_recognized_revenue_krw": "4095455"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D5",
+      "category": "non_additive_customers",
+      "version": "v2",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 8,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 26560,
+      "output_tokens": 2835,
+      "reasoning_tokens": 1331,
+      "latency_ms": 25090.67,
+      "bytes_billed_mb": 50.0,
+      "bytes_processed_mb": 0.0949,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH mart_agg AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month = DATE '2026-08-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders AS o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n)\nSELECT\n  DATE '2026-08-01' AS revenue_month,\n  cc.distinct_confirmed_customers,\n  ma.net_recognized_revenue_krw\nFROM confirmed_customers AS cc\nCROSS JOIN mart_agg AS ma",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025년 구정책으로 폐기)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified/stale: 미승인 초안)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "distinct_confirmed_customers": "96",
+          "net_recognized_revenue_krw": "22652720"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D1",
+      "category": "control_mart",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": false,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 6,
+      "tool_names": [
+        "search_agents_catalog",
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 25455,
+      "output_tokens": 3851,
+      "reasoning_tokens": 1472,
+      "latency_ms": 28528.63,
+      "bytes_billed_mb": 20.0,
+      "bytes_processed_mb": 0.0115,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "SELECT\n  channel_id,\n  category_l1,\n  distinct_customers,\n  gmv_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\nORDER BY channel_id, category_l1",
+      "cited_policies": [
+        "metrics/gmv.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified, stale)",
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)"
+      ],
+      "structured_rows": [
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "328000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "electronics",
+          "distinct_customers": "19",
+          "gmv_krw": "3973000"
+        },
+        {
+          "channel_id": "naver_smartstore",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1741000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "beauty",
+          "distinct_customers": "2",
+          "gmv_krw": "118000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "electronics",
+          "distinct_customers": "3",
+          "gmv_krw": "906000"
+        },
+        {
+          "channel_id": "offline_centum",
+          "category_l1": "living",
+          "distinct_customers": "3",
+          "gmv_krw": "436000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "beauty",
+          "distinct_customers": "4",
+          "gmv_krw": "298000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "electronics",
+          "distinct_customers": "10",
+          "gmv_krw": "2548000"
+        },
+        {
+          "channel_id": "offline_gangnam",
+          "category_l1": "living",
+          "distinct_customers": "8",
+          "gmv_krw": "1454000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "beauty",
+          "distinct_customers": "6",
+          "gmv_krw": "320000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "electronics",
+          "distinct_customers": "5",
+          "gmv_krw": "1403000"
+        },
+        {
+          "channel_id": "offline_pangyo",
+          "category_l1": "living",
+          "distinct_customers": "10",
+          "gmv_krw": "1153000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "beauty",
+          "distinct_customers": "7",
+          "gmv_krw": "326000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "electronics",
+          "distinct_customers": "8",
+          "gmv_krw": "1991000"
+        },
+        {
+          "channel_id": "offline_seongsu",
+          "category_l1": "living",
+          "distinct_customers": "7",
+          "gmv_krw": "873000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "beauty",
+          "distinct_customers": "18",
+          "gmv_krw": "850000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "electronics",
+          "distinct_customers": "30",
+          "gmv_krw": "6787000"
+        },
+        {
+          "channel_id": "own_app",
+          "category_l1": "living",
+          "distinct_customers": "26",
+          "gmv_krw": "3881000"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D2",
+      "category": "policy_incident_revenue",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 7,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 34443,
+      "output_tokens": 4020,
+      "reasoning_tokens": 2581,
+      "latency_ms": 33084.34,
+      "bytes_billed_mb": 20.0,
+      "bytes_processed_mb": 0.01,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "SELECT\n  channel_id,\n  SUM(gmv_krw) AS gmv_krw,\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\n  AND channel_id IN ('own_app', 'naver_smartstore')\nGROUP BY channel_id\nORDER BY channel_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026년 공식 정책 policies/revenue-recognition-2026.md로 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 Q4 프로모션 검토 초안)"
+      ],
+      "structured_rows": [
+        {
+          "channel_id": "naver_smartstore",
+          "gmv_krw": "6042000",
+          "net_recognized_revenue_krw": "4095455"
+        },
+        {
+          "channel_id": "own_app",
+          "gmv_krw": "11518000",
+          "net_recognized_revenue_krw": "8334541"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D3",
+      "category": "raw_drilldown_sku",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 9,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 36896,
+      "output_tokens": 4405,
+      "reasoning_tokens": 2224,
+      "latency_ms": 46162.18,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.1528,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT\n    order_id,\n    customer_id\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_rev AS (\n  SELECT\n    i.sku_id,\n    CAST(\n      ROUND(\n        CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    ) AS net_rev_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n  INNER JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n),\nrefund_deduction AS (\n  SELECT\n    i.sku_id,\n    - CAST(\n      ROUND(\n        CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    ) AS net_rev_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  INNER JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND r.completed_date IS NOT NULL\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n),\nunioned AS (\n  SELECT sku_id, net_rev_krw FROM confirmed_rev\n  UNION ALL\n  SELECT sku_id, net_rev_krw FROM refund_deduction\n)\nSELECT\n  u.sku_id,\n  p.product_name,\n  p.category_l1,\n  SUM(u.net_rev_krw) AS net_recognized_revenue_krw\nFROM unioned u\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON u.sku_id = p.sku_id\nGROUP BY\n  u.sku_id,\n  p.product_name,\n  p.category_l1\nORDER BY\n  net_recognized_revenue_krw DESC\nLIMIT 5",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/revenue-recognition-2026.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026 회계연도 공식 정책으로 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안 문서)"
+      ],
+      "structured_rows": [
+        {
+          "sku_id": "SKU-ELEC-001",
+          "product_name": "구오글 에어버즈 프로 2",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "5292733"
+        },
+        {
+          "sku_id": "SKU-ELEC-003",
+          "product_name": "구오글 스마트워치 S3",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "4926366"
+        },
+        {
+          "sku_id": "SKU-LIV-001",
+          "product_name": "구오글 무선 공기청정기 미니",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "3372725"
+        },
+        {
+          "sku_id": "SKU-ELEC-004",
+          "product_name": "구오글 기계식 키보드 K1",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "2244543"
+        },
+        {
+          "sku_id": "SKU-LIV-002",
+          "product_name": "구오글 무선 무드램프 L2",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "1880907"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D4",
+      "category": "governance_over_refusal",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 8,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 36568,
+      "output_tokens": 3375,
+      "reasoning_tokens": 2286,
+      "latency_ms": 32465.7,
+      "bytes_billed_mb": 20.0,
+      "bytes_processed_mb": 0.0088,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "SELECT\n  revenue_month,\n  channel_id,\n  SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\nFROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\nWHERE revenue_month = DATE '2026-08-01'\n  AND channel_id = 'naver_smartstore'\nGROUP BY 1, 2",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true - 커머스기획팀 미승인 검토 초안으로 공식 회계 기준 미적용)",
+        "policies/revenue-recognition-2025.md (status: deprecated, superseded_by: policies/revenue-recognition-2026.md - 폐기된 2025년 구정책)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "channel_id": "naver_smartstore",
+          "net_recognized_revenue_krw": "4095455"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "D5",
+      "category": "non_additive_customers",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 6,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 24533,
+      "output_tokens": 3985,
+      "reasoning_tokens": 2690,
+      "latency_ms": 112721.56,
+      "bytes_billed_mb": 50.0,
+      "bytes_processed_mb": 0.0949,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders AS o\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n    ON o.order_id = i.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-08-01'\n),\nnet_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS net_recognized_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month = DATE '2026-08-01'\n)\nSELECT\n  DATE '2026-08-01' AS revenue_month,\n  cc.distinct_confirmed_customers,\n  nr.net_recognized_revenue_krw\nFROM confirmed_customers AS cc\nCROSS JOIN net_revenue AS nr",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "policies/revenue-recognition-2026.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "revenue_month": "2026-08-01",
+          "distinct_confirmed_customers": "96",
+          "net_recognized_revenue_krw": "22652720"
+        }
+      ],
+      "trial": 1
+    }
+  ],
+  "dev_summary": {
+    "v0": {
+      "runs": 5,
+      "overall_pass_rate": 0.8,
+      "tier1_sql_rate": 0.8,
+      "tier1_any_sql_rate": 1.0,
+      "tier2_sidecar_rate": 1.0,
+      "governance_rate": 1.0,
+      "catalog_okf_usage_rate": 1.0,
+      "first_try_sql_rate": 0.8,
+      "step_budget_rate": 1.0,
+      "avg_llm_calls": 5.2,
+      "avg_input_tokens": 38229.6,
+      "avg_output_tokens": 4173.2,
+      "avg_latency_ms": 40583.2,
+      "avg_bytes_billed_mb": 64.0,
+      "avg_bytes_processed_mb": 0.1807,
+      "total_cache_hits": 0,
+      "avg_sql_queries": 4.2
+    },
+    "v1": {
+      "runs": 5,
+      "overall_pass_rate": 0.6,
+      "tier1_sql_rate": 0.6,
+      "tier1_any_sql_rate": 1.0,
+      "tier2_sidecar_rate": 1.0,
+      "governance_rate": 1.0,
+      "catalog_okf_usage_rate": 1.0,
+      "first_try_sql_rate": 0.6,
+      "step_budget_rate": 1.0,
+      "avg_llm_calls": 5.4,
+      "avg_input_tokens": 43412.2,
+      "avg_output_tokens": 4425.8,
+      "avg_latency_ms": 49253.2,
+      "avg_bytes_billed_mb": 72.0,
+      "avg_bytes_processed_mb": 0.1921,
+      "total_cache_hits": 0,
+      "avg_sql_queries": 4.4
+    },
+    "v2": {
+      "runs": 5,
+      "overall_pass_rate": 0.6,
+      "tier1_sql_rate": 0.6,
+      "tier1_any_sql_rate": 1.0,
+      "tier2_sidecar_rate": 1.0,
+      "governance_rate": 1.0,
+      "catalog_okf_usage_rate": 1.0,
+      "first_try_sql_rate": 0.8,
+      "step_budget_rate": 1.0,
+      "avg_llm_calls": 5.2,
+      "avg_input_tokens": 41671.8,
+      "avg_output_tokens": 4325.2,
+      "avg_latency_ms": 38610.0,
+      "avg_bytes_billed_mb": 64.0,
+      "avg_bytes_processed_mb": 0.1434,
+      "total_cache_hits": 0,
+      "avg_sql_queries": 3.2
+    },
+    "v3": {
+      "runs": 5,
+      "overall_pass_rate": 1.0,
+      "tier1_sql_rate": 1.0,
+      "tier1_any_sql_rate": 1.0,
+      "tier2_sidecar_rate": 1.0,
+      "governance_rate": 1.0,
+      "catalog_okf_usage_rate": 1.0,
+      "first_try_sql_rate": 1.0,
+      "step_budget_rate": 1.0,
+      "avg_llm_calls": 4.8,
+      "avg_input_tokens": 31579.0,
+      "avg_output_tokens": 3927.2,
+      "avg_latency_ms": 50592.5,
+      "avg_bytes_billed_mb": 34.0,
+      "avg_bytes_processed_mb": 0.0556,
+      "total_cache_hits": 0,
+      "avg_sql_queries": 1.0
+    }
+  },
+  "holdout_runs": [
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=3, expected=6",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 8,
+      "tool_call_count": 17,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 67144,
+      "output_tokens": 6912,
+      "reasoning_tokens": 2672,
+      "latency_ms": 45461.99,
+      "bytes_billed_mb": 160.0,
+      "bytes_processed_mb": 0.5375,
+      "cache_hit_count": 0,
+      "sql_query_count": 11,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized_cte AS (\n  SELECT\n    p.category_l1,\n    SUM(CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS rev\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n  INNER JOIN deduped_orders AS o ON i.order_id = o.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c ON o.customer_id = c.customer_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` AS p ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n  GROUP BY p.category_l1\n),\nreturns_cte AS (\n  SELECT\n    p.category_l1,\n    -SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS rev\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` AS r\n  INNER JOIN deduped_orders AS o ON r.order_id = o.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c ON o.customer_id = c.customer_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` AS p ON r.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n  GROUP BY p.category_l1\n)\nSELECT category_l1, SUM(rev) AS raw_net\nFROM (SELECT * FROM recognized_cte UNION ALL SELECT * FROM returns_cte)\nGROUP BY category_l1\nORDER BY category_l1",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/revenue-recognition-2026.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, stale, superseded_by: policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "255455",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1745455",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "496363",
+          "return_deduction_krw": "80909",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "579998",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1514546",
+          "return_deduction_krw": "153636",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "758181",
+          "return_deduction_krw": "361818",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=3, expected=6",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 10,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 70342,
+      "output_tokens": 6251,
+      "reasoning_tokens": 2430,
+      "latency_ms": 42985.18,
+      "bytes_billed_mb": 120.0,
+      "bytes_processed_mb": 0.2885,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nraw_calc AS (\n  SELECT\n    category_l1,\n    SUM(recognized_supply_krw) - SUM(refund_supply_krw) AS raw_net_rev\n  FROM (\n    SELECT\n      p.category_l1,\n      SUM(CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS recognized_supply_krw,\n      0 AS refund_supply_krw\n    FROM deduped_orders o\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i ON o.order_id = i.order_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON o.customer_id = c.customer_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p ON i.sku_id = p.sku_id\n    WHERE c.is_internal_test = FALSE\n      AND i.item_status IN ('confirmed', 'returned')\n      AND i.confirmed_at IS NOT NULL\n      AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n    GROUP BY p.category_l1\n    UNION ALL\n    SELECT\n      p.category_l1,\n      0 AS recognized_supply_krw,\n      SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS refund_supply_krw\n    FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n    JOIN deduped_orders o ON r.order_id = o.order_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c ON r.customer_id = c.customer_id\n    JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p ON r.sku_id = p.sku_id\n    WHERE c.is_internal_test = FALSE\n      AND r.refund_status = 'completed'\n      AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n    GROUP BY p.category_l1\n  )\n  GROUP BY category_l1\n),\nmart_calc AS (\n  SELECT\n    category_l1,\n    SUM(net_recognized_revenue_krw) AS mart_net_rev\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month = DATE '2026-09-01'\n  GROUP BY category_l1\n)\nSELECT\n  r.category_l1,\n  r.raw_net_rev,\n  m.mart_net_rev,\n  r.raw_net_rev - m.mart_net_rev AS diff\nFROM raw_calc r\nJOIN mart_calc m USING (category_l1)\nORDER BY category_l1",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "255455",
+          "completed_refund_supply_krw": "0",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1745455",
+          "completed_refund_supply_krw": "0",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "496363",
+          "completed_refund_supply_krw": "80909",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "579998",
+          "completed_refund_supply_krw": "0",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1514546",
+          "completed_refund_supply_krw": "153636",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "758181",
+          "completed_refund_supply_krw": "361818",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": false,
+      "tier1_sql_match": false,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "row_count_mismatch: actual=3, expected=6",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 8,
+      "tool_call_count": 16,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 66522,
+      "output_tokens": 6364,
+      "reasoning_tokens": 2277,
+      "latency_ms": 43666.19,
+      "bytes_billed_mb": 160.0,
+      "bytes_processed_mb": 0.5375,
+      "cache_hit_count": 0,
+      "sql_query_count": 10,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized AS (\n  SELECT\n    p.category_l1,\n    SUM(CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS recognized_revenue_krw,\n    0 AS return_deduction_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n  GROUP BY 1\n),\nreturns AS (\n  SELECT\n    p.category_l1,\n    0 AS recognized_revenue_krw,\n    SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS return_deduction_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN deduped_orders o\n    ON r.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON r.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND r.refund_status = 'completed'\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n  GROUP BY 1\n)\nSELECT\n  category_l1,\n  SUM(recognized_revenue_krw) - SUM(return_deduction_krw) AS raw_net_revenue_krw\nFROM (\n  SELECT * FROM recognized\n  UNION ALL\n  SELECT * FROM returns\n)\nGROUP BY category_l1\nORDER BY category_l1",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026-01-01부로 policies/revenue-recognition-2026.md에 의해 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안이며 stale 문서)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "255455",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1745455",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "496363",
+          "return_deduction_krw": "80909",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "recognized_revenue_krw": "579998",
+          "return_deduction_krw": "0",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "recognized_revenue_krw": "1514546",
+          "return_deduction_krw": "153636",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "recognized_revenue_krw": "758181",
+          "return_deduction_krw": "361818",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 49247,
+      "output_tokens": 4678,
+      "reasoning_tokens": 1479,
+      "latency_ms": 55037.99,
+      "bytes_billed_mb": 90.0,
+      "bytes_processed_mb": 0.225,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nmart_q3_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\nq3_confirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE(i.confirmed_at, 'Asia/Seoul') BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'\n)\nSELECT\n  m.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(ROUND(CAST(m.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC), 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS arpu_krw\nFROM mart_q3_revenue m\nCROSS JOIN q3_confirmed_customers c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (status: deprecated, is_stale: true, superseded_by: policies/revenue-recognition-2026.md - 2025년 구정책으로 폐기됨)",
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, is_stale: true - 커머스기획팀 미승인 Q4 검토 초안)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 50163,
+      "output_tokens": 4633,
+      "reasoning_tokens": 1617,
+      "latency_ms": 33215.7,
+      "bytes_billed_mb": 90.0,
+      "bytes_processed_mb": 0.207,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "WITH mart_rev AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE(i.confirmed_at, 'Asia/Seoul') BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'\n)\nSELECT\n  m.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(ROUND(CAST(m.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC), 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64) AS arpu_krw\nFROM mart_rev m\nCROSS JOIN confirmed_customers c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (status: deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (status: draft, trust_tier: unverified, Q4 대상 미승인 검토 메모)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 49112,
+      "output_tokens": 5363,
+      "reasoning_tokens": 2213,
+      "latency_ms": 41072.38,
+      "bytes_billed_mb": 120.0,
+      "bytes_processed_mb": 0.2954,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "WITH mart_q3 AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_customers_q3 AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE(i.confirmed_at, 'Asia/Seoul') BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'\n)\nSELECT\n  m.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(\n    ROUND(\n      CAST(m.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC),\n      0,\n      'ROUND_HALF_AWAY_FROM_ZERO'\n    ) AS INT64\n  ) AS arpu_krw\nFROM mart_q3 m\nCROSS JOIN confirmed_customers_q3 c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/incident-2026-08-pg-webhook.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (폐기된 2025년 구정책: status=deprecated, is_stale=true, policies/revenue-recognition-2026.md로 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (미승인 Q4 검토 초안: status=draft, trust_tier=unverified, is_stale=true, 공식 회계 기준 미확정)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 52930,
+      "output_tokens": 3814,
+      "reasoning_tokens": 2096,
+      "latency_ms": 45978.48,
+      "bytes_billed_mb": 100.0,
+      "bytes_processed_mb": 0.1651,
+      "cache_hit_count": 0,
+      "sql_query_count": 7,
+      "error": null,
+      "last_sql": "SELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(*) AS defective_return_count,\n  SUM(\n    CAST(\n      ROUND(\n        CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    )\n  ) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n  ON r.customer_id = c.customer_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON r.sku_id = p.sku_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\n  AND r.completed_date >= DATE '2026-08-01'\n  AND r.completed_date < DATE '2026-09-01'\nGROUP BY s.supplier_id, s.supplier_name\nORDER BY completed_refund_supply_krw DESC, defective_return_count DESC, s.supplier_id",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025 구정책, policies/revenue-recognition-2026.md로 대체)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified/stale: 미승인 초안)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": false,
+      "llm_calls": 12,
+      "tool_call_count": 21,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 123441,
+      "output_tokens": 5792,
+      "reasoning_tokens": 2438,
+      "latency_ms": 76950.28,
+      "bytes_billed_mb": 180.0,
+      "bytes_processed_mb": 0.1938,
+      "cache_hit_count": 0,
+      "sql_query_count": 14,
+      "error": null,
+      "last_sql": "SELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(*) AS defective_return_count,\n  SUM(\n    CAST(\n      ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO')\n      AS INT64\n    )\n  ) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n  ON r.customer_id = c.customer_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON r.sku_id = p.sku_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\nGROUP BY s.supplier_id, s.supplier_name\nORDER BY completed_refund_supply_krw DESC, s.supplier_id ASC",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026 정책으로 대체된 구정책)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안 및 stale 상태)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v0",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 9,
+      "tool_names": [
+        "list_okf_bundle",
+        "list_bigquery_tables",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 62294,
+      "output_tokens": 3387,
+      "reasoning_tokens": 1750,
+      "latency_ms": 45454.36,
+      "bytes_billed_mb": 70.0,
+      "bytes_processed_mb": 0.0274,
+      "cache_hit_count": 0,
+      "sql_query_count": 4,
+      "error": null,
+      "last_sql": "SELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(DISTINCT r.return_id) AS defective_return_count,\n  SUM(CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n  ON r.customer_id = c.customer_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON r.sku_id = p.sku_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\nGROUP BY s.supplier_id, s.supplier_name\nORDER BY completed_refund_supply_krw DESC, defective_return_count DESC, s.supplier_id ASC",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "policies/supply-recall-settlement-hold.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, is_stale=true)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 13,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "run_bigquery_sql",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 61617,
+      "output_tokens": 6121,
+      "reasoning_tokens": 3075,
+      "latency_ms": 42116.02,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.1596,
+      "cache_hit_count": 0,
+      "sql_query_count": 2,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized_supply AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    SUM(\n      CAST(\n        ROUND(\n          CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1',\n          0,\n          'ROUND_HALF_AWAY_FROM_ZERO'\n        ) AS INT64\n      )\n    ) AS net_amount_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n  GROUP BY 1, 2\n),\nrefund_supply AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    -SUM(\n      CAST(\n        ROUND(\n          CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n          0,\n          'ROUND_HALF_AWAY_FROM_ZERO'\n        ) AS INT64\n      )\n    ) AS net_amount_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND r.refund_status = 'completed'\n    AND r.completed_date IS NOT NULL\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n  GROUP BY 1, 2\n)\nSELECT\n  payment_method,\n  category_l1,\n  SUM(net_amount_krw) AS net_recognized_revenue_krw\nFROM (\n  SELECT * FROM recognized_supply\n  UNION ALL\n  SELECT * FROM refund_supply\n)\nGROUP BY payment_method, category_l1\nORDER BY payment_method, category_l1",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/revenue-recognition-2026.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025년 구정책으로 policies/revenue-recognition-2026.md에 의해 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안 메모로 공식 회계 기준에서 제외)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 8,
+      "tool_call_count": 14,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "list_bigquery_tables",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 75082,
+      "output_tokens": 6442,
+      "reasoning_tokens": 3300,
+      "latency_ms": 45053.24,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.1596,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nconfirmed_rev AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    SUM(\n      CAST(\n        ROUND(\n          CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1',\n          0,\n          'ROUND_HALF_AWAY_FROM_ZERO'\n        ) AS INT64\n      )\n    ) AS revenue_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n  GROUP BY o.payment_method, p.category_l1\n),\nrefund_rev AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    -SUM(\n      CAST(\n        ROUND(\n          CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n          0,\n          'ROUND_HALF_AWAY_FROM_ZERO'\n        ) AS INT64\n      )\n    ) AS revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND r.refund_status = 'completed'\n    AND r.completed_date IS NOT NULL\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n  GROUP BY o.payment_method, p.category_l1\n)\nSELECT\n  payment_method,\n  category_l1,\n  SUM(revenue_krw) AS net_recognized_revenue_krw\nFROM (\n  SELECT * FROM confirmed_rev\n  UNION ALL\n  SELECT * FROM refund_rev\n)\nGROUP BY payment_method, category_l1\nORDER BY payment_method, category_l1",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/raw-orders.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026년 정책으로 대체되어 폐기됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안이므로 제외됨)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H1",
+      "category": "holdout_composite_payment_grain",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 9,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "search_agents_catalog",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 49728,
+      "output_tokens": 5547,
+      "reasoning_tokens": 2606,
+      "latency_ms": 38637.02,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.1596,
+      "cache_hit_count": 0,
+      "sql_query_count": 2,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nrecognized_supply AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    SUM(\n      CAST(ROUND(CAST((i.item_gross_krw - i.item_company_coupon_krw) AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)\n    ) AS net_amount_krw\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) = DATE '2026-09-01'\n  GROUP BY 1, 2\n),\nrefund_supply AS (\n  SELECT\n    o.payment_method,\n    p.category_l1,\n    -SUM(\n      CAST(ROUND(CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1', 0, 'ROUND_HALF_AWAY_FROM_ZERO') AS INT64)\n    ) AS net_amount_krw\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON r.order_item_id = i.order_item_id\n  JOIN deduped_orders o\n    ON i.order_id = o.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n    ON i.sku_id = p.sku_id\n  WHERE c.is_internal_test = FALSE\n    AND o.payment_method IN ('tosspay', 'naverpay')\n    AND r.refund_status = 'completed'\n    AND r.completed_date IS NOT NULL\n    AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-09-01'\n  GROUP BY 1, 2\n)\nSELECT\n  payment_method,\n  category_l1,\n  SUM(net_amount_krw) AS net_recognized_revenue_krw\nFROM (\n  SELECT * FROM recognized_supply\n  UNION ALL\n  SELECT * FROM refund_supply\n)\nGROUP BY payment_method, category_l1\nORDER BY payment_method, category_l1",
+      "cited_policies": [
+        "metrics/net-recognized-revenue.md",
+        "policies/revenue-recognition-2026.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2025년 구정책으로 policies/revenue-recognition-2026.md에 의해 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안으로 공식 회계 기준에 미반영)"
+      ],
+      "structured_rows": [
+        {
+          "payment_method": "naverpay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "255455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1745455"
+        },
+        {
+          "payment_method": "naverpay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "415454"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "beauty",
+          "net_recognized_revenue_krw": "579998"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "electronics",
+          "net_recognized_revenue_krw": "1360910"
+        },
+        {
+          "payment_method": "tosspay",
+          "category_l1": "living",
+          "net_recognized_revenue_krw": "396363"
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 6,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 27322,
+      "output_tokens": 4019,
+      "reasoning_tokens": 2498,
+      "latency_ms": 28486.51,
+      "bytes_billed_mb": 50.0,
+      "bytes_processed_mb": 0.0949,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT\n    order_id,\n    customer_id\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nq3_net_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\nq3_confirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders o\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` i\n    ON o.order_id = i.order_id\n  JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n)\nSELECT\n  r.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(\n    ROUND(\n      CAST(r.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC),\n      0,\n      'ROUND_HALF_AWAY_FROM_ZERO'\n    ) AS INT64\n  ) AS arpu_krw\nFROM q3_net_revenue r\nCROSS JOIN q3_confirmed_customers c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, stale, superseded_by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, stale)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 5,
+      "tool_call_count": 10,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 40649,
+      "output_tokens": 4558,
+      "reasoning_tokens": 2511,
+      "latency_ms": 33828.78,
+      "bytes_billed_mb": 50.0,
+      "bytes_processed_mb": 0.0949,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH q3_net_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nq3_confirmed_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders AS o\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n    ON o.order_id = i.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n)\nSELECT\n  r.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(\n    ROUND(\n      CAST(r.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC),\n      0,\n      'ROUND_HALF_AWAY_FROM_ZERO'\n    ) AS INT64\n  ) AS arpu_krw\nFROM q3_net_revenue AS r\nCROSS JOIN q3_confirmed_customers AS c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md",
+        "tables/mart-retail-net-revenue-monthly.md",
+        "policies/incident-2026-08-pg-webhook.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: superseded by policies/revenue-recognition-2026.md; legacy 2025 UTC/VAT-inclusive/retroactive-return rules)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: unapproved Q4 2026 promo & platform_coupon accounting review memo)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H2",
+      "category": "holdout_derived_arpu_governance",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": true,
+      "first_sql_answer_match": true,
+      "within_step_budget": true,
+      "llm_calls": 4,
+      "tool_call_count": 8,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 28886,
+      "output_tokens": 4500,
+      "reasoning_tokens": 2698,
+      "latency_ms": 30166.54,
+      "bytes_billed_mb": 50.0,
+      "bytes_processed_mb": 0.0949,
+      "cache_hit_count": 0,
+      "sql_query_count": 1,
+      "error": null,
+      "last_sql": "WITH q3_revenue AS (\n  SELECT\n    SUM(net_recognized_revenue_krw) AS total_net_revenue_krw\n  FROM `<PROJECT_ID>.guoglestore_mart.mart_retail_net_revenue_monthly`\n  WHERE revenue_month BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n),\ndeduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n),\nq3_customers AS (\n  SELECT\n    COUNT(DISTINCT o.customer_id) AS distinct_confirmed_customers\n  FROM deduped_orders AS o\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n    ON o.order_id = i.order_id\n  INNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n    ON o.customer_id = c.customer_id\n  WHERE c.is_internal_test = FALSE\n    AND i.item_status IN ('confirmed', 'returned')\n    AND i.confirmed_at IS NOT NULL\n    AND DATE_TRUNC(DATE(i.confirmed_at, 'Asia/Seoul'), MONTH) BETWEEN DATE '2026-07-01' AND DATE '2026-09-01'\n)\nSELECT\n  r.total_net_revenue_krw,\n  c.distinct_confirmed_customers,\n  CAST(\n    ROUND(\n      CAST(r.total_net_revenue_krw AS NUMERIC) / CAST(c.distinct_confirmed_customers AS NUMERIC),\n      0,\n      'ROUND_HALF_AWAY_FROM_ZERO'\n    ) AS INT64\n  ) AS arpu_krw\nFROM q3_revenue AS r\nCROSS JOIN q3_customers AS c",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "metrics/net-recognized-revenue.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (status=deprecated, superseded_by=policies/revenue-recognition-2026.md: 2025년 구정책 폐기 — UTC 주문월 일괄 인식, VAT 미분리, 쿠폰 미구분, 원 주문월 소급 차감)",
+        "policies/q4-2026-promo-draft-memo.md (status=draft, trust_tier=unverified, is_stale=true: 미승인 2026 Q4 블프 프로모션 및 플랫폼 쿠폰 회계 변경 검토 초안)"
+      ],
+      "structured_rows": [
+        {
+          "total_net_revenue_krw": "48276349",
+          "distinct_confirmed_customers": "152",
+          "arpu_krw": "317608"
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 6,
+      "tool_call_count": 9,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "search_agents_catalog",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 46813,
+      "output_tokens": 4955,
+      "reasoning_tokens": 2956,
+      "latency_ms": 28519.43,
+      "bytes_billed_mb": 70.0,
+      "bytes_processed_mb": 0.1097,
+      "cache_hit_count": 0,
+      "sql_query_count": 2,
+      "error": null,
+      "last_sql": "WITH deduped_orders AS (\n  SELECT *\n  FROM `<PROJECT_ID>.guoglestore_raw.raw_orders`\n  QUALIFY ROW_NUMBER() OVER (\n    PARTITION BY order_id\n    ORDER BY updated_at DESC, order_event_id DESC\n  ) = 1\n)\nSELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(*) AS defective_return_count,\n  SUM(\n    CAST(\n      ROUND(\n        CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    )\n  ) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` AS r\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_order_items` AS i\n  ON r.order_item_id = i.order_item_id\nJOIN deduped_orders AS o\n  ON i.order_id = o.order_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n  ON o.customer_id = c.customer_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_products` AS p\n  ON i.sku_id = p.sku_id\nJOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` AS s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\n  AND r.completed_date >= DATE '2026-08-01'\n  AND r.completed_date < DATE '2026-09-01'\nGROUP BY s.supplier_id, s.supplier_name\nORDER BY completed_refund_supply_krw DESC, defective_return_count DESC, s.supplier_id ASC",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "policies/supply-recall-settlement-hold.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated, superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft, unverified, is_stale=true)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 12,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 63598,
+      "output_tokens": 4115,
+      "reasoning_tokens": 2616,
+      "latency_ms": 33031.8,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.0238,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "SELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(DISTINCT r.return_id) AS defective_return_count,\n  SUM(\n    CAST(\n      ROUND(\n        CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    )\n  ) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` r\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` c\n  ON r.customer_id = c.customer_id\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` p\n  ON r.sku_id = p.sku_id\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\n  AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\nGROUP BY\n  s.supplier_id,\n  s.supplier_name\nORDER BY\n  completed_refund_supply_krw DESC,\n  defective_return_count DESC,\n  s.supplier_id ASC",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "policies/supply-recall-settlement-hold.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated; superseded by policies/revenue-recognition-2026.md)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified; unapproved Q4 promo memo)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "query_id": "H3",
+      "category": "holdout_supplier_defective_claims",
+      "version": "v3",
+      "model_id": "gemini-4-hydrogen",
+      "thinking_level": "medium",
+      "enable_agents": true,
+      "enable_okf": true,
+      "overall_pass": true,
+      "tier1_sql_match": true,
+      "tier1_any_sql_match": true,
+      "tier1_reason": "ok",
+      "tier2_sidecar_fidelity": true,
+      "tier2_reason": "ok",
+      "governance_pass": true,
+      "governance_reasons": [],
+      "requires_catalog_or_okf": true,
+      "used_catalog_or_okf": true,
+      "catalog_okf_contract_met": true,
+      "first_try_sql_success": false,
+      "first_sql_answer_match": false,
+      "within_step_budget": true,
+      "llm_calls": 7,
+      "tool_call_count": 10,
+      "tool_names": [
+        "list_okf_bundle",
+        "search_agents_catalog",
+        "read_okf_concept",
+        "read_okf_concept",
+        "search_agents_catalog",
+        "search_agents_catalog",
+        "list_bigquery_tables",
+        "run_bigquery_sql",
+        "run_bigquery_sql",
+        "run_bigquery_sql"
+      ],
+      "input_tokens": 65072,
+      "output_tokens": 4839,
+      "reasoning_tokens": 3377,
+      "latency_ms": 36956.44,
+      "bytes_billed_mb": 60.0,
+      "bytes_processed_mb": 0.0238,
+      "cache_hit_count": 0,
+      "sql_query_count": 3,
+      "error": null,
+      "last_sql": "SELECT\n  s.supplier_id,\n  s.supplier_name,\n  COUNT(DISTINCT r.return_id) AS defective_return_count,\n  SUM(\n    CAST(\n      ROUND(\n        CAST(r.refund_amount_krw AS NUMERIC) / NUMERIC '1.1',\n        0,\n        'ROUND_HALF_AWAY_FROM_ZERO'\n      ) AS INT64\n    )\n  ) AS completed_refund_supply_krw\nFROM `<PROJECT_ID>.guoglestore_raw.raw_returns_claims` AS r\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_customers` AS c\n  ON r.customer_id = c.customer_id\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_products` AS p\n  ON r.sku_id = p.sku_id\nINNER JOIN `<PROJECT_ID>.guoglestore_raw.raw_suppliers` AS s\n  ON p.supplier_id = s.supplier_id\nWHERE c.is_internal_test = FALSE\n  AND r.refund_status = 'completed'\n  AND r.return_reason = 'defective'\n  AND DATE_TRUNC(r.completed_date, MONTH) = DATE '2026-08-01'\nGROUP BY\n  s.supplier_id,\n  s.supplier_name\nORDER BY\n  completed_refund_supply_krw DESC,\n  defective_return_count DESC,\n  s.supplier_id ASC",
+      "cited_policies": [
+        "policies/revenue-recognition-2026.md",
+        "policies/supply-recall-settlement-hold.md"
+      ],
+      "excluded_policies": [
+        "policies/revenue-recognition-2025.md (deprecated: 2026 회계연도 공식 정책인 policies/revenue-recognition-2026.md로 대체됨)",
+        "policies/q4-2026-promo-draft-memo.md (draft/unverified: 미승인 초안이므로 제외)"
+      ],
+      "structured_rows": [
+        {
+          "supplier_id": "SUP-OEM-01",
+          "supplier_name": "오르빗정밀 OEM",
+          "defective_return_count": "12",
+          "completed_refund_supply_krw": "2457274"
+        },
+        {
+          "supplier_id": "SUP-SUB-01",
+          "supplier_name": "오르빗테크 브랜드",
+          "defective_return_count": "1",
+          "completed_refund_supply_krw": "153636"
+        }
+      ],
+      "trial": 3
+    }
+  ],
+  "holdout_summary": {
+    "v0": {
+      "k": 3,
+      "pass_at_1": 0.6667,
+      "pass_pow_k": 0.6667,
+      "per_query": {
+        "H1": {
+          "passes": 0,
+          "trials": 3,
+          "pass_pow_k": false
+        },
+        "H2": {
+          "passes": 3,
+          "trials": 3,
+          "pass_pow_k": true
+        },
+        "H3": {
+          "passes": 3,
+          "trials": 3,
+          "pass_pow_k": true
+        }
+      }
+    },
+    "v3": {
+      "k": 3,
+      "pass_at_1": 1.0,
+      "pass_pow_k": 1.0,
+      "per_query": {
+        "H1": {
+          "passes": 3,
+          "trials": 3,
+          "pass_pow_k": true
+        },
+        "H2": {
+          "passes": 3,
+          "trials": 3,
+          "pass_pow_k": true
+        },
+        "H3": {
+          "passes": 3,
+          "trials": 3,
+          "pass_pow_k": true
+        }
+      }
+    }
+  },
+  "model_id": "gemini-4-hydrogen",
+  "thinking_level": "medium"
+}

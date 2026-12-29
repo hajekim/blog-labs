@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+generated/
+.DS_Store
+*.log
+.venv-dbt-bq/
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/*.duckdb*
+dbt_project/.user.yml

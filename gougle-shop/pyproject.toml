@@ -1,0 +1,32 @@
+[project]
+name = "gougle-shop"
+version = "0.3.0"
+description = "GuogleStore B2C Customer-Facing AI Shopping Agent (LangChain + LangGraph, Typed SSE Generative UI, Hybrid Search, Zero-Trust Checkout, Firestore/SQLite)"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "pydantic>=2.10.0",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0.2",
+    "numpy>=2.0.0",
+    "google-cloud-firestore>=2.34.0",
+    "google-genai==3.12.0",
+    "langchain==1.7.1",
+    "langgraph==1.3.6",
+    "langgraph-checkpoint==4.4.2",
+    "langchain-google-genai==4.6.1",
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["shop_data*", "shop_core*", "shop_agent*", "shop_api*", "eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

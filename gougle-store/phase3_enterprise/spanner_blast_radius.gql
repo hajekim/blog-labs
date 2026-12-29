@@ -1,0 +1,51 @@
+-- Official Spanner Graph ISO GQL bidirectional variable-length Blast Radius query.
+-- Traces KST high-severity defective returns across BOTH cross-subsidiary AND same-subsidiary
+-- sibling OEMs sharing a physical component lot (M:N ProductComponents -> USES_COMPONENT),
+-- down to open paid VIP orders. Parameterized with @start_utc / @end_utc (UTC bounds for KST month).
+
+GRAPH GuogleStoreSupplyGraph
+MATCH
+  (ret:ReturnClaim {return_reason: 'defective', claim_severity: 'high'})
+    -[:RETURN_OF_SKU]->(defective_sku:Product)
+    -[:SUPPLIED_BY]->(defective_sup:Supplier)
+    -[:SUBSIDIARY_OF]->{1,3}(holding:Supplier),
+  (holding)
+    <-[:SUBSIDIARY_OF]-{1,3}(sibling_sup:Supplier)
+    <-[:SUPPLIED_BY]-(affected_sku:Product),
+  (defective_sku)
+    -[:USES_COMPONENT]->(shared_comp:SharedComponent)
+    <-[:USES_COMPONENT]-(affected_sku),
+  (affected_sku)
+    <-[:ITEM_FOR_SKU]-(open_item:OrderItem {item_status: 'paid'})
+    -[:ITEM_IN_ORDER]->(open_order:OrderNode {order_status: 'paid'})
+    -[:PLACED_BY]->(vip:Customer {membership_tier: 'vip', is_internal_test: false})
+WHERE
+  ret.requested_at >= @start_utc
+  AND ret.requested_at < @end_utc
+  AND open_order.ordered_at >= @start_utc
+  AND open_order.ordered_at < @end_utc
+  AND holding.parent_supplier_id IS NULL
+  AND affected_sku.sku_id <> defective_sku.sku_id
+  AND sibling_sup.supplier_id <> defective_sup.supplier_id
+RETURN
+  defective_sku.sku_id AS defective_sku_id,
+  defective_sup.supplier_id AS defective_oem_supplier_id,
+  holding.supplier_id AS root_holding_supplier_id,
+  shared_comp.component_id AS shared_component_id,
+  sibling_sup.supplier_id AS sibling_supplier_id,
+  sibling_sup.owner_md AS sibling_owner_md,
+  affected_sku.sku_id AS affected_sibling_sku_id,
+  COUNT(DISTINCT ret.return_id) AS defective_return_count,
+  COUNT(DISTINCT open_order.order_id) AS open_vip_order_count,
+  COUNT(DISTINCT vip.customer_id) AS affected_vip_customer_count
+GROUP BY
+  defective_sku_id,
+  defective_oem_supplier_id,
+  root_holding_supplier_id,
+  shared_component_id,
+  sibling_supplier_id,
+  sibling_owner_md,
+  affected_sibling_sku_id
+ORDER BY
+  open_vip_order_count DESC,
+  sibling_supplier_id ASC;

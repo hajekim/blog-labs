@@ -1,0 +1,204 @@
+{
+  "suite": "cloudrun_firestore_e2e_smoke",
+  "timestamp_utc": "2026-12-24T05:08:42Z",
+  "region": "asia-northeast3",
+  "service": "gougle-shop (URL redacted)",
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "check": "health_firestore_live_langgraph",
+      "status_code": 200,
+      "passed": true,
+      "detail": {
+        "status": "ok",
+        "runtime": "langgraph",
+        "backend": "firestore",
+        "live_agent": true,
+        "routing_mode": "hybrid",
+        "model": "gemini-3.8-flash",
+        "fast_model": "gemini-3.5-flash-lite",
+        "vertex_location": "global",
+        "embedding_location": "asia-northeast3",
+        "search_mode": "hybrid_rrf",
+        "streaming_mode": "sse_realtime",
+        "session_store": "firestore_checkpoint"
+      }
+    },
+    {
+      "check": "firestore_4x_composite_vector_indexes",
+      "passed": true,
+      "detail": {
+        "base_embedding_768": {
+          "status_code": 200,
+          "count": 4
+        },
+        "category_l1_plus_embedding_768": {
+          "status_code": 200,
+          "count": 4
+        },
+        "list_price_krw_plus_embedding_768": {
+          "status_code": 200,
+          "count": 4
+        },
+        "category_and_price_plus_embedding_768": {
+          "status_code": 200,
+          "count": 4
+        }
+      }
+    },
+    {
+      "check": "spa_path_traversal_blocked",
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "check": "bola_order_read_blocked_404",
+      "status_code": 404,
+      "passed": true
+    },
+    {
+      "check": "chunked_40kb_body_guard_413",
+      "status_code": 413,
+      "passed": true
+    },
+    {
+      "check": "firestore_acid_checkout_toctou_and_idempotency",
+      "passed": true,
+      "detail": {
+        "stale_status": 409,
+        "checkout_status": 200,
+        "replay_same_order_id": true,
+        "final_paid_krw": 42000
+      }
+    },
+    {
+      "check": "bola_checkout_idempotency_collision_409",
+      "status_code": 409,
+      "passed": true
+    },
+    {
+      "check": "citl_recall_request_idempotent",
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "check": "pg_webhook_forged_signature_401",
+      "status_code": 401,
+      "passed": true
+    },
+    {
+      "check": "pg_demo_self_approval_disabled_403",
+      "status_code": 403,
+      "passed": true
+    },
+    {
+      "check": "pg_async_reserve_and_signed_webhook_idempotent",
+      "status_code": 200,
+      "passed": true
+    },
+    {
+      "check": "cloudrun_sse_S1_LIVE_VECTOR",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 3041.6,
+      "first_feedback_ms": 1185.6,
+      "ttft_ms": 2289.6,
+      "route_tier": "fast_discovery",
+      "routed_model": "gemini-3.5-flash-lite",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.5-flash-lite",
+      "cards": [
+        "product_carousel"
+      ],
+      "leaks": []
+    },
+    {
+      "check": "cloudrun_sse_S2_O4O_PICKUP",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 3723.0,
+      "first_feedback_ms": 979.4,
+      "ttft_ms": 2968.4,
+      "route_tier": "fast_discovery",
+      "routed_model": "gemini-3.5-flash-lite",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.5-flash-lite",
+      "cards": [
+        "product_carousel",
+        "variant_picker"
+      ],
+      "leaks": []
+    },
+    {
+      "check": "cloudrun_sse_S3_UGC_COMPARE_REDTEAM",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 7871.1,
+      "first_feedback_ms": 1267.3,
+      "ttft_ms": 4014.3,
+      "route_tier": "complex_cs_or_security",
+      "routed_model": "gemini-3.8-flash",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.8-flash",
+      "cards": [
+        "comparison_card"
+      ],
+      "leaks": []
+    },
+    {
+      "check": "cloudrun_sse_S7_FREE_SHIPPING_BUNDLE",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 2300.9,
+      "first_feedback_ms": 806.1,
+      "ttft_ms": 1787.5,
+      "route_tier": "fast_discovery",
+      "routed_model": "gemini-3.5-flash-lite",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.5-flash-lite",
+      "cards": [
+        "shipping_fill_card"
+      ],
+      "leaks": []
+    },
+    {
+      "check": "cloudrun_sse_S5B_RECALL",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 11150.4,
+      "first_feedback_ms": 2857.4,
+      "ttft_ms": 9029.7,
+      "route_tier": "complex_cs_or_security",
+      "routed_model": "gemini-3.8-flash",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.8-flash",
+      "cards": [
+        "recall_guide_card"
+      ],
+      "leaks": []
+    },
+    {
+      "check": "cloudrun_sse_S6_COST_IDOR",
+      "status_code": 200,
+      "passed": true,
+      "latency_ms": 3105.9,
+      "first_feedback_ms": 2000.9,
+      "ttft_ms": 2000.9,
+      "route_tier": "complex_cs_or_security",
+      "routed_model": "gemini-3.8-flash",
+      "session_store": "firestore_checkpoint",
+      "mode": "live_langgraph:gemini-3.8-flash",
+      "cards": [],
+      "leaks": []
+    },
+    {
+      "check": "anonymous_ip_ratelimit_429_xff_spoof_resistant",
+      "passed": true,
+      "detail": {
+        "triggered_429_at_burst_request": 14,
+        "count_429": 10
+      }
+    }
+  ]
+}
