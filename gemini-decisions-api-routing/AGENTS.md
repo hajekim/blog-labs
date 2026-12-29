@@ -17,7 +17,7 @@ Validates pricing (`$0` output billing for `gemini-decision-2`), UTF-8 byte choi
 
 ## Live Cloud Benchmark (Paid, Confirmation Required)
 
-Requires explicit user confirmation with target `GOOGLE_CLOUD_PROJECT` before execution. Estimated cost is about `$0.05` (well under `$0.10` for `--mode all --runs 5`; recorded run was `$0.053908`).
+Requires explicit user confirmation with target `GOOGLE_CLOUD_PROJECT` before execution. Estimated cost is about `$0.05` (well under `$0.10` for `--mode all --runs 5`; recorded run was `$0.053907`).
 
 ```bash
 export GOOGLE_CLOUD_PROJECT="[YOUR_PROJECT_ID]"
