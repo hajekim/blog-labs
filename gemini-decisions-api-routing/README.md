@@ -2,7 +2,7 @@
 
 Reader-reproducible Python (`uv`, `Python 3.12+`) verification lab comparing **Gemini Decisions API (`gemini-decision-2`)** against a generative Structured JSON baseline (`gemini-helium` with `thinking_level="minimal"`) on Vertex AI (`global` endpoint).
 
-- **Blog Post**: [출력 토큰 0원의 비생성 라우팅과 Eval: Gemini Decisions API (gemini-decision-2) 기반 가드레일과 LLM Judge 비용, 지연 절감 가이드](https://haje.dev/ai/2026/12/29/gemini-decisions-api-zero-output-routing/)
+- **Blog Post**: [Gemini Decisions API: 출력 토큰 0원으로 라우팅과 가드레일 비용, 지연 줄이기](https://haje.dev/ai/2026/12/29/gemini-decisions-api-zero-output-routing/)
 - **For Coding Agents**: See [`AGENTS.md`](./AGENTS.md) for `$0` offline vs paid live execution guardrails and troubleshooting.
 
 ## Architecture & Flow
