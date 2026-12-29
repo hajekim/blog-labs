@@ -56,8 +56,8 @@ export GOOGLE_CLOUD_PROJECT="[YOUR_PROJECT_ID]"
 uv run python run_lab.py --mode all --runs 5 --location global --output results/my_benchmark.json --format markdown
 ```
 
-You can also compare against `gemini-3.5-flash-lite` or `gemini-2.5-flash` via `--baseline-model`:
+You can also compare against `gemini-3.5-flash-lite` via `--baseline-model`:
 
 ```bash
-GOOGLE_CLOUD_PROJECT="[YOUR_PROJECT_ID]" uv run python run_lab.py --mode benchmark --runs 5 --baseline-model gemini-2.5-flash --format markdown
+GOOGLE_CLOUD_PROJECT="[YOUR_PROJECT_ID]" uv run python run_lab.py --mode benchmark --runs 5 --baseline-model gemini-3.5-flash-lite --format markdown
 ```
