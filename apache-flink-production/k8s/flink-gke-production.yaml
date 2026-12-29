@@ -1,0 +1,94 @@
+apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata:
+  name: flink-ops-cold-iceberg-pipeline
+  namespace: flink-ops
+spec:
+  image: us-central1-docker.pkg.dev/YOUR_PROJECT/flink-ops/flink-1.20.4-gcs:1.20.4-r1
+  flinkVersion: v1_20
+  serviceAccount: flink-workload-sa # Requires GKE Workload Identity + k8s/flink-ha-rbac.yaml
+  flinkConfiguration:
+    # RocksDB & Local NVMe SSD + memory guardrails (Kryo fallback disabled)
+    pipeline.generic-types: "false"
+    taskmanager.numberOfTaskSlots: "2"
+    state.backend.type: rocksdb
+    state.backend.rocksdb.localdir: /var/lib/flink/rocksdb
+    state.backend.rocksdb.predefined-options: FLASH_SSD_OPTIMIZED
+    state.backend.rocksdb.memory.managed: "true"
+    state.backend.rocksdb.thread.num: "4"
+    state.backend.rocksdb.files.open: "2000"
+    state.backend.rocksdb.use-bloom-filter: "true"
+    state.backend.rocksdb.metrics.estimate-live-data-size: "true"
+    state.backend.rocksdb.metrics.cur-size-all-mem-tables: "true"
+    state.backend.rocksdb.metrics.compaction-pending: "true"
+    state.backend.rocksdb.metrics.num-files-at-level0: "true"
+    state.backend.rocksdb.metrics.is-write-stopped: "true"
+    state.backend.rocksdb.metrics.block-cache-capacity: "true"
+    state.backend.rocksdb.metrics.block-cache-usage: "true"
+    state.backend.rocksdb.metrics.block-cache-pinned-usage: "true"
+    taskmanager.memory.jvm-overhead.fraction: "0.15"
+    taskmanager.memory.jvm-overhead.max: "2g"
+    taskmanager.memory.network.fraction: "0.15"
+    taskmanager.memory.network.max: "2g"
+    taskmanager.memory.task.off-heap.size: "256m"
+
+    # GCS Checkpointing + K8s HA (Flink 1.20 keys; Cold Iceberg 2PC 120s)
+    execution.checkpointing.incremental: "true"
+    execution.checkpointing.interval: 120s
+    execution.checkpointing.min-pause: 30s
+    execution.checkpointing.timeout: 300s
+    execution.checkpointing.tolerable-failed-checkpoints: "3"
+    execution.checkpointing.externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+    execution.checkpointing.unaligned.enabled: "true"
+    execution.checkpointing.aligned-checkpoint-timeout: 15s
+    execution.checkpointing.dir: gs://YOUR_BUCKET/flink-ops/checkpoints
+    execution.checkpointing.savepoint-dir: gs://YOUR_BUCKET/flink-ops/savepoints
+    kubernetes.operator.savepoint.format.type: NATIVE
+    # FLIP-306 is @Experimental in Flink 1.20; validate max-space-amplification in staging first
+    # execution.checkpointing.file-merging.enabled: "true"
+    taskmanager.network.memory.buffer-debloat.enabled: "true"
+    restart-strategy.type: exponential-delay
+    restart-strategy.exponential-delay.initial-backoff: 10s
+    restart-strategy.exponential-delay.max-backoff: 5min
+    restart-strategy.exponential-delay.backoff-multiplier: "2.0"
+    high-availability.type: kubernetes
+    high-availability.storageDir: gs://YOUR_BUCKET/flink-ops/ha
+
+    # Operator Autoscaler (flapping and hot-key bounds)
+    jobmanager.scheduler: adaptive
+    job.autoscaler.enabled: "true"
+    job.autoscaler.stabilization.interval: 2m
+    job.autoscaler.metrics.window: 10m
+    job.autoscaler.utilization.target: "0.7"
+    job.autoscaler.vertex.max-parallelism: "32"
+    job.autoscaler.scale-down.interval: 15m
+  jobManager:
+    resource:
+      memory: "2048m"
+      cpu: 1
+  taskManager:
+    resource:
+      memory: "8192m"
+      cpu: 4
+    podTemplate:
+      spec:
+        nodeSelector:
+          cloud.google.com/gke-ephemeral-storage-local-ssd: "true"
+        containers:
+          - name: flink-main-container
+            resources:
+              requests:
+                ephemeral-storage: 100Gi
+            volumeMounts:
+              - name: rocksdb-local-ssd
+                mountPath: /var/lib/flink/rocksdb
+        volumes:
+          - name: rocksdb-local-ssd
+            emptyDir:
+              sizeLimit: 100Gi
+  job:
+    jarURI: local:///opt/flink/usrlib/flink-ops-playbook.jar
+    entryClass: com.hajekim.flinkops.FlinkOpsPlaybookJob
+    parallelism: 4
+    upgradeMode: last-state
+    state: running

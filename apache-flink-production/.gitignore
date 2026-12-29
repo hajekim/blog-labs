@@ -1,0 +1,11 @@
+target/
+build/
+.flink/
+*.jar
+results/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*

@@ -1,0 +1,16 @@
+[project]
+name = "apache-flink-production"
+version = "0.1.0"
+description = "Reproducible Apache Flink 1.20 LTS Break-and-Fix labs, GKE FlinkDeployment manifests, and offline validators"
+requires-python = ">=3.12"
+dependencies = [
+  "pyyaml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
