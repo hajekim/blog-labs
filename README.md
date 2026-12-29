@@ -1,6 +1,6 @@
 # blog-labs
 
-Reproducible lab code and verification harnesses for [haje.dev](https://haje.dev) (`hajekim.github.io`) technical blog posts.
+Reproducible lab code and verification harnesses for [haje.dev](https://haje.dev) technical blog posts.
 
 Each directory is a self-contained project with pinned dependencies, `$0` offline unit tests, live cloud verification commands, a `README.md`, and a coding-agent guide (`AGENTS.md`).
 
