@@ -1,0 +1,12 @@
+- ingressFrom:
+    identities:
+      - user:<CALLER_EMAIL>
+    sources:
+      - accessLevel: "*"
+  ingressTo:
+    operations:
+      - serviceName: discoveryengine.googleapis.com
+        methodSelectors:
+          - method: "*"
+    resources:
+      - projects/<SANDBOX_PROJECT_NUMBER>

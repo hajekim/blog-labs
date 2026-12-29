@@ -2,6 +2,21 @@
 
 Reader-reproducible Python (`uv`, `Python 3.12+`) verification lab comparing **Gemini Decisions API (`gemini-decision-2`)** against a generative Structured JSON baseline (`gemini-helium` with `thinking_level="minimal"`) on Vertex AI (`global` endpoint).
 
+- **Blog Post**: Draft (upcoming)
+- **For Coding Agents**: See [`AGENTS.md`](./AGENTS.md) for `$0` offline vs paid live execution guardrails and troubleshooting.
+
+## Architecture & Flow
+
+```mermaid
+flowchart LR
+    A["4 Enterprise Cases (12 Closed-Ended Questions)"] --> B["Interleaved A/B Runner (run_lab.py)"]
+    B --> C["Gemini Decisions API (gemini-decision-2, $0 output)"]
+    B --> D["Generative JSON Baseline (gemini-helium, minimal thinking)"]
+    C --> E["Latency, Token, Cost & Quirk Summary"]
+    D --> E
+    E --> F["results/live_benchmark.json"]
+```
+
 ## What This Lab Verifies
 
 1. **Interleaved A/B Live Benchmark (`--mode benchmark`)**:

@@ -1,0 +1,15 @@
+app_id: example-dlp-zero-dwd
+vendor_name: Example DLP SaaS
+auth_model: zero_dwd_scoped
+sensitive_ou_isolation_required: true
+requested_scopes:
+  - https://www.googleapis.com/auth/drive.metadata.readonly
+egress_ip_tier: shared_nat
+vendor_static_egress_cidrs: []
+compensating_controls:
+  max_token_ttl_hours: 12
+  strict_volume_anomaly_enabled: true
+  ciso_exception_expiry_date: "2027-03-01"
+fsi_security_assessment_status: passed
+last_semiannual_ciso_review_date: "2026-10-01"
+kill_switch_runbook_tested: true
