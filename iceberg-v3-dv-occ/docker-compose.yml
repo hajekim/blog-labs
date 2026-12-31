@@ -1,0 +1,29 @@
+services:
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:1.10.1
+    user: "0:0"
+    ports:
+      - "8181:8181"
+    environment:
+      CATALOG_WAREHOUSE: file:///warehouse
+      CATALOG_IO__IMPL: org.apache.iceberg.io.ResolvingFileIO
+      CATALOG_JDBC_URI: jdbc:sqlite:file:/warehouse/iceberg_rest.db
+    volumes:
+      - warehouse:/warehouse
+
+  spark-runner:
+    image: apache/spark:3.5.4-scala2.12-java17-python3-ubuntu
+    user: "0:0"
+    depends_on:
+      - iceberg-rest
+    entrypoint: ["/bin/bash", "-c", "sleep infinity"]
+    environment:
+      HOME: /tmp
+    volumes:
+      - warehouse:/warehouse
+      - ./scripts:/opt/lab/scripts:ro
+      - ./results:/opt/lab/results
+      - ./jars:/opt/lab/jars
+
+volumes:
+  warehouse:

@@ -1,0 +1,478 @@
+{
+  "lab_a": {
+    "config": {
+      "seed_rows": 300000,
+      "batch_count": 40,
+      "updates_per_batch": 250,
+      "deletes_per_batch": 50,
+      "spark_version": "3.5.4",
+      "iceberg_runtime": "1.12.0"
+    },
+    "writes": {
+      "orders_v2": {
+        "samples_ms": [
+          1055.29,
+          463.02,
+          372.44,
+          374.75,
+          350.11,
+          406.27,
+          353.85,
+          364.66,
+          410.26,
+          389.83,
+          419.88,
+          412.54,
+          387.49,
+          386.97,
+          404.89,
+          409.84,
+          404.7,
+          446.5,
+          432.61,
+          443.54,
+          454.09,
+          454.08,
+          458.04,
+          485.31,
+          487.15,
+          488.46,
+          518.24,
+          465.63,
+          521.37,
+          523.72,
+          525.05,
+          592.45,
+          539.31,
+          570.51,
+          570.02,
+          562.25,
+          600.22,
+          597.8,
+          581.07,
+          610.92
+        ],
+        "summary": {
+          "count": 40,
+          "median_ms": 456.06,
+          "p95_ms": 600.22,
+          "min_ms": 350.11,
+          "max_ms": 1055.29,
+          "total_ms": 19295.13
+        },
+        "first_10_median_ms": 382.29,
+        "last_10_median_ms": 575.79
+      },
+      "orders_v3": {
+        "samples_ms": [
+          261.38,
+          227.66,
+          230.95,
+          230.77,
+          216.95,
+          224.77,
+          225.25,
+          232.95,
+          249.73,
+          243.91,
+          246.02,
+          257.6,
+          251.09,
+          267.58,
+          256.24,
+          256.29,
+          269.42,
+          269.3,
+          292.69,
+          299.84,
+          293.7,
+          271.65,
+          369.1,
+          303.83,
+          302.58,
+          303.94,
+          285.41,
+          306.83,
+          312.23,
+          294.18,
+          290.94,
+          294.47,
+          323.45,
+          316.9,
+          323.52,
+          323.78,
+          323.31,
+          326.47,
+          312.16,
+          317.6
+        ],
+        "summary": {
+          "count": 40,
+          "median_ms": 288.18,
+          "p95_ms": 323.78,
+          "min_ms": 216.95,
+          "max_ms": 369.1,
+          "total_ms": 11206.44
+        },
+        "first_10_median_ms": 230.86,
+        "last_10_median_ms": 320.46
+      }
+    },
+    "metadata": {
+      "orders_v2": {
+        "delete_summary": [
+          {
+            "content": 1,
+            "file_format": "PARQUET",
+            "entries": 40,
+            "physical_files": 40,
+            "deleted_rows": 12000
+          }
+        ],
+        "delete_samples": [
+          {
+            "file_path": "file:/warehouse/analytics/orders_v2/data/order_ts_day=2026-12-30/00000-110-856825fa-6d88-47a3-b74b-8b92570ebbf4-00001-deletes.parquet",
+            "content": 1,
+            "file_format": "PARQUET",
+            "record_count": 150,
+            "content_offset": null,
+            "content_size_in_bytes": null,
+            "referenced_data_file": null
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v2/data/order_ts_day=2026-12-30/00000-121-58abd0bf-a284-4b52-ae68-ae1fdaa6988c-00001-deletes.parquet",
+            "content": 1,
+            "file_format": "PARQUET",
+            "record_count": 150,
+            "content_offset": null,
+            "content_size_in_bytes": null,
+            "referenced_data_file": null
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v2/data/order_ts_day=2026-12-30/00000-133-a2e1548b-5524-429b-9292-77ecbf6dd3d2-00001-deletes.parquet",
+            "content": 1,
+            "file_format": "PARQUET",
+            "record_count": 150,
+            "content_offset": null,
+            "content_size_in_bytes": null,
+            "referenced_data_file": null
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v2/data/order_ts_day=2026-12-30/00000-145-f2898e50-1460-48f2-9f26-108b91bdfa41-00001-deletes.parquet",
+            "content": 1,
+            "file_format": "PARQUET",
+            "record_count": 150,
+            "content_offset": null,
+            "content_size_in_bytes": null,
+            "referenced_data_file": null
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v2/data/order_ts_day=2026-12-30/00000-158-f2701c31-ea1d-4909-a308-3417a1c88ddd-00001-deletes.parquet",
+            "content": 1,
+            "file_format": "PARQUET",
+            "record_count": 150,
+            "content_offset": null,
+            "content_size_in_bytes": null,
+            "referenced_data_file": null
+          }
+        ],
+        "data_files": {
+          "data_files": 43,
+          "total_data_records": 310000,
+          "total_data_bytes": 1181633
+        }
+      },
+      "orders_v3": {
+        "delete_summary": [
+          {
+            "content": 1,
+            "file_format": "PUFFIN",
+            "entries": 40,
+            "physical_files": 39,
+            "deleted_rows": 12000
+          }
+        ],
+        "delete_samples": [
+          {
+            "file_path": "file:/warehouse/analytics/orders_v3/data/00000-1009-e1bd4fac-94b8-41f9-88be-4fbdf5de48f0-00001-deletes.puffin",
+            "content": 1,
+            "file_format": "PUFFIN",
+            "record_count": 150,
+            "content_offset": 4,
+            "content_size_in_bytes": 43,
+            "referenced_data_file": "file:/warehouse/analytics/orders_v3/data/order_ts_day=2026-12-30/00000-989-0e36e96f-003b-462e-9d26-353756140ab1-00001.parquet"
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v3/data/00000-1029-56e151c6-e4d0-46be-9b77-8ed2a85beb19-00001-deletes.puffin",
+            "content": 1,
+            "file_format": "PUFFIN",
+            "record_count": 150,
+            "content_offset": 53,
+            "content_size_in_bytes": 43,
+            "referenced_data_file": "file:/warehouse/analytics/orders_v3/data/order_ts_day=2026-12-30/00000-1009-e1bd4fac-94b8-41f9-88be-4fbdf5de48f0-00001.parquet"
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v3/data/00000-1050-0a9bf48b-e5aa-4ca2-bc1d-e3028f569af7-00001-deletes.puffin",
+            "content": 1,
+            "file_format": "PUFFIN",
+            "record_count": 150,
+            "content_offset": 53,
+            "content_size_in_bytes": 43,
+            "referenced_data_file": "file:/warehouse/analytics/orders_v3/data/order_ts_day=2026-12-30/00000-1029-56e151c6-e4d0-46be-9b77-8ed2a85beb19-00001.parquet"
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v3/data/00000-1071-a5fbc72d-acad-42d5-885d-1c235d5bac24-00001-deletes.puffin",
+            "content": 1,
+            "file_format": "PUFFIN",
+            "record_count": 150,
+            "content_offset": 53,
+            "content_size_in_bytes": 43,
+            "referenced_data_file": "file:/warehouse/analytics/orders_v3/data/order_ts_day=2026-12-30/00000-1050-0a9bf48b-e5aa-4ca2-bc1d-e3028f569af7-00001.parquet"
+          },
+          {
+            "file_path": "file:/warehouse/analytics/orders_v3/data/00000-1093-3c38eab5-7a45-4082-b6d8-71ecf8be865b-00001-deletes.puffin",
+            "content": 1,
+            "file_format": "PUFFIN",
+            "record_count": 150,
+            "content_offset": 4,
+            "content_size_in_bytes": 43,
+            "referenced_data_file": "file:/warehouse/analytics/orders_v3/data/order_ts_day=2026-12-30/00000-1071-a5fbc72d-acad-42d5-885d-1c235d5bac24-00001.parquet"
+          }
+        ],
+        "data_files": {
+          "data_files": 43,
+          "total_data_records": 310000,
+          "total_data_bytes": 1215916
+        }
+      }
+    },
+    "reads": {
+      "rounds": 7,
+      "parity_verified": true,
+      "hot_partition_result": {
+        "cnt": 98000,
+        "total_amt": 30737368.75
+      },
+      "full_scan_v2": {
+        "samples_ms": [
+          541.9,
+          478.56,
+          491.83,
+          515.0,
+          545.38,
+          472.68,
+          479.18
+        ],
+        "summary": {
+          "count": 7,
+          "median_ms": 491.83,
+          "p95_ms": 545.38,
+          "min_ms": 472.68,
+          "max_ms": 545.38,
+          "total_ms": 3524.53
+        }
+      },
+      "full_scan_v3": {
+        "samples_ms": [
+          227.57,
+          219.85,
+          204.82,
+          206.49,
+          256.92,
+          221.5,
+          237.93
+        ],
+        "summary": {
+          "count": 7,
+          "median_ms": 221.5,
+          "p95_ms": 256.92,
+          "min_ms": 204.82,
+          "max_ms": 256.92,
+          "total_ms": 1575.08
+        }
+      },
+      "hot_partition_v2": {
+        "samples_ms": [
+          421.51,
+          411.63,
+          417.81,
+          698.11,
+          450.77,
+          427.22,
+          395.18
+        ],
+        "summary": {
+          "count": 7,
+          "median_ms": 421.51,
+          "p95_ms": 698.11,
+          "min_ms": 395.18,
+          "max_ms": 698.11,
+          "total_ms": 3222.23
+        }
+      },
+      "hot_partition_v3": {
+        "samples_ms": [
+          189.99,
+          167.0,
+          159.6,
+          160.42,
+          178.64,
+          157.83,
+          166.11
+        ],
+        "summary": {
+          "count": 7,
+          "median_ms": 166.11,
+          "p95_ms": 189.99,
+          "min_ms": 157.83,
+          "max_ms": 189.99,
+          "total_ms": 1179.59
+        }
+      }
+    },
+    "one_way_upgrade": {
+      "table": "rest.analytics.orders_v2",
+      "format_version_after_alter": "3"
+    }
+  },
+  "lab_legacy_reader": {
+    "spark_version": "3.5.4",
+    "iceberg_runtime": "1.6.1",
+    "probes": [
+      {
+        "table": "rest.analytics.orders_v2",
+        "succeeded": false,
+        "exception_type": "Py4JJavaError",
+        "error_excerpt": "An error occurred while calling o38.sql.\n: org.apache.iceberg.exceptions.RESTException: Received a success response code of 200, but failed to parse response body into LoadTableResponse\nat org.apache.iceberg.rest.HTTPClient.execute(HTTPClient.java:339)\nat org.apache.iceberg.rest.HTTPClient.execute(HTTPClient.java:262)\nat org.apache.iceberg.rest.HTTPClient.get(HTTPClient.java:358)\nat org.apache.iceberg.rest.RESTClient.get(RESTClient.java:96)\nat org.apache.iceberg.rest.RESTSessionCatalog.loadInternal(RESTSessionCatalog.java:386)\nat org.apache.iceberg.rest.RESTSessionCatalog.loadTable(RESTSessionCatalog.java:402)"
+      },
+      {
+        "table": "rest.analytics.orders_v3",
+        "succeeded": false,
+        "exception_type": "Py4JJavaError",
+        "error_excerpt": "An error occurred while calling o38.sql.\n: org.apache.iceberg.exceptions.RESTException: Received a success response code of 200, but failed to parse response body into LoadTableResponse\nat org.apache.iceberg.rest.HTTPClient.execute(HTTPClient.java:339)\nat org.apache.iceberg.rest.HTTPClient.execute(HTTPClient.java:262)\nat org.apache.iceberg.rest.HTTPClient.get(HTTPClient.java:358)\nat org.apache.iceberg.rest.RESTClient.get(RESTClient.java:96)\nat org.apache.iceberg.rest.RESTSessionCatalog.loadInternal(RESTSessionCatalog.java:386)\nat org.apache.iceberg.rest.RESTSessionCatalog.loadTable(RESTSessionCatalog.java:402)"
+      }
+    ]
+  },
+  "lab_b": {
+    "validation_exception_overlap": {
+      "v2": {
+        "table": "rest.analytics.occ_v2",
+        "attempts": 4,
+        "validation_exception_reproduced": true,
+        "error_excerpt": null,
+        "worker_summary": {
+          "mode": "overlap_delete",
+          "table": "rest.analytics.occ_v2",
+          "worker_id": 1,
+          "iterations": 14,
+          "succeeded": 11,
+          "failed": 3,
+          "errors": [
+            "An error occurred while calling o40.sql.\n: org.apache.iceberg.exceptions.ValidationException: Cannot commit, missing data files: [file:/warehouse/analytics/occ_v2/data/order_ts_day=2026-12-30/00000-5-e02558ee-24d8-4323-bb2d-0b3d10ef32ff-0-00002.parquet]\nat org.apache.iceberg.MergingSnapshotProducer.validateDataFilesExist(MergingSnapshotProducer.java:859)\nat org.apache.iceberg.BaseRowDelta.validate(BaseRowDelta.java:142)\nat org.apache.iceberg.SnapshotProducer.runValidations(SnapshotProducer.java:376)\nat org.apache.iceberg.SnapshotProducer.apply(SnapshotProducer.java:302)\nat org.apache.iceberg.BaseRowDelta.apply(BaseRowDelta.java:31)\nat org.apache.iceberg.SnapshotProducer.lambda$commit$2(SnapshotProducer.java:500)",
+            "An error occurred while calling o40.sql.\n: org.apache.iceberg.exceptions.ValidationException: Cannot commit, missing data files: [file:/warehouse/analytics/occ_v2/data/order_ts_day=2026-12-30/00000-27-0ba5df40-e698-49d8-8b1a-a45f49036ddc-0-00001.parquet]\nat org.apache.iceberg.MergingSnapshotProducer.validateDataFilesExist(MergingSnapshotProducer.java:859)\nat org.apache.iceberg.BaseRowDelta.validate(BaseRowDelta.java:142)\nat org.apache.iceberg.SnapshotProducer.runValidations(SnapshotProducer.java:376)\nat org.apache.iceberg.SnapshotProducer.apply(SnapshotProducer.java:302)\nat org.apache.iceberg.BaseRowDelta.apply(BaseRowDelta.java:31)\nat org.apache.iceberg.SnapshotProducer.lambda$commit$2(SnapshotProducer.java:500)",
+            "An error occurred while calling o40.sql.\n: org.apache.iceberg.exceptions.ValidationException: Cannot commit, missing data files: [file:/warehouse/analytics/occ_v2/data/order_ts_day=2026-12-30/00000-30-14a40b89-785a-4d09-bfb2-4c3216702e33-0-00001.parquet]\nat org.apache.iceberg.MergingSnapshotProducer.validateDataFilesExist(MergingSnapshotProducer.java:859)\nat org.apache.iceberg.BaseRowDelta.validate(BaseRowDelta.java:142)\nat org.apache.iceberg.SnapshotProducer.runValidations(SnapshotProducer.java:376)\nat org.apache.iceberg.SnapshotProducer.apply(SnapshotProducer.java:302)\nat org.apache.iceberg.BaseRowDelta.apply(BaseRowDelta.java:31)\nat org.apache.iceberg.SnapshotProducer.lambda$commit$2(SnapshotProducer.java:500)"
+          ]
+        },
+        "compaction_validation_exception_reproduced": false
+      },
+      "v3": {
+        "table": "rest.analytics.occ_v3",
+        "attempts": 4,
+        "validation_exception_reproduced": true,
+        "error_excerpt": null,
+        "worker_summary": {
+          "mode": "overlap_delete",
+          "table": "rest.analytics.occ_v3",
+          "worker_id": 1,
+          "iterations": 14,
+          "succeeded": 12,
+          "failed": 2,
+          "errors": [
+            "An error occurred while calling o40.sql.\n: org.apache.iceberg.exceptions.ValidationException: Cannot commit, missing data files: [file:/warehouse/analytics/occ_v3/data/order_ts_day=2026-12-30/00000-17-b09cfd1f-c2c2-44c3-903a-2f5df249d395-0-00002.parquet]\nat org.apache.iceberg.MergingSnapshotProducer.validateDataFilesExist(MergingSnapshotProducer.java:859)\nat org.apache.iceberg.BaseRowDelta.validate(BaseRowDelta.java:142)\nat org.apache.iceberg.SnapshotProducer.runValidations(SnapshotProducer.java:376)\nat org.apache.iceberg.SnapshotProducer.apply(SnapshotProducer.java:302)\nat org.apache.iceberg.BaseRowDelta.apply(BaseRowDelta.java:31)\nat org.apache.iceberg.SnapshotProducer.lambda$commit$2(SnapshotProducer.java:500)",
+            "An error occurred while calling o40.sql.\n: org.apache.iceberg.exceptions.ValidationException: Cannot commit, missing data files: [file:/warehouse/analytics/occ_v3/data/order_ts_day=2026-12-30/00000-42-a1b9f6b8-962f-4943-a9fd-d7a044abc8b3-0-00001.parquet]\nat org.apache.iceberg.MergingSnapshotProducer.validateDataFilesExist(MergingSnapshotProducer.java:859)\nat org.apache.iceberg.BaseRowDelta.validate(BaseRowDelta.java:142)\nat org.apache.iceberg.SnapshotProducer.runValidations(SnapshotProducer.java:376)\nat org.apache.iceberg.SnapshotProducer.apply(SnapshotProducer.java:302)\nat org.apache.iceberg.BaseRowDelta.apply(BaseRowDelta.java:31)\nat org.apache.iceberg.SnapshotProducer.lambda$commit$2(SnapshotProducer.java:500)"
+          ]
+        },
+        "compaction_validation_exception_reproduced": false
+      }
+    },
+    "commit_failed_exception_cas": {
+      "table": "rest.analytics.cas_test",
+      "retries_0": {
+        "total_commits_attempted": 18,
+        "succeeded": 11,
+        "failed": 7,
+        "commit_failed_exception_seen": true,
+        "sample_error": "An error occurred while calling o59.append.\n: org.apache.iceberg.exceptions.CommitFailedException: Commit failed: Requirement failed: branch main was created concurrently\nat org.apache.iceberg.rest.ErrorHandlers$CommitErrorHandler.accept(ErrorHandlers.java:128)\nat org.apache.iceberg.rest.ErrorHandlers$CommitErrorHandler.accept(ErrorHandlers.java:119)\nat org.apache.iceberg.rest.HTTPClient.throwFailure(HTTPClient.java:242)\nat org.apache.iceberg.rest.HTTPClient.handleResponse(HTTPClient.java:367)\nat org.apache.iceberg.rest.HTTPClient.lambda$execute$1(HTTPClient.java:325)\nat org.apache.iceberg.shaded.org.apache.hc.client5.http.impl.classic.CloseableHttpClient.execute(CloseableHttpClient.java:247)"
+      },
+      "retries_10": {
+        "total_commits_attempted": 18,
+        "succeeded": 18,
+        "failed": 0,
+        "commit_failed_exception_seen": false,
+        "sample_error": null
+      }
+    },
+    "closed_partition_isolation": {
+      "v2": {
+        "table": "rest.analytics.occ_v2",
+        "format_version": 2,
+        "closed_partition_filter": "order_ts < timestamp '2026-12-30 00:00:00'",
+        "compaction_succeeded": true,
+        "rewrite_data_files": {
+          "rewritten_data_files_count": 4,
+          "added_data_files_count": 2,
+          "rewritten_bytes_count": 273521,
+          "failed_data_files_count": 0,
+          "removed_delete_files_count": 0
+        },
+        "rewrite_position_delete_files": {
+          "rewritten_delete_files_count": 2,
+          "added_delete_files_count": 0,
+          "rewritten_bytes_count": 3788,
+          "added_bytes_count": 0
+        },
+        "rewrite_manifests": {
+          "rewritten_manifests_count": 6,
+          "added_manifests_count": 1
+        },
+        "concurrent_active_writer": {
+          "mode": "active_writes",
+          "table": "rest.analytics.occ_v2",
+          "worker_id": 1,
+          "iterations": 8,
+          "succeeded": 8,
+          "failed": 0,
+          "errors": []
+        }
+      },
+      "v3": {
+        "table": "rest.analytics.occ_v3",
+        "format_version": 3,
+        "closed_partition_filter": "order_ts < timestamp '2026-12-30 00:00:00'",
+        "compaction_succeeded": true,
+        "rewrite_data_files": {
+          "rewritten_data_files_count": 4,
+          "added_data_files_count": 2,
+          "rewritten_bytes_count": 273521,
+          "failed_data_files_count": 0,
+          "removed_delete_files_count": 2
+        },
+        "rewrite_position_delete_files": null,
+        "rewrite_manifests": {
+          "rewritten_manifests_count": 6,
+          "added_manifests_count": 1
+        },
+        "concurrent_active_writer": {
+          "mode": "active_writes",
+          "table": "rest.analytics.occ_v3",
+          "worker_id": 1,
+          "iterations": 8,
+          "succeeded": 8,
+          "failed": 0,
+          "errors": []
+        }
+      },
+      "precondition": "No late updates or deletes target closed partitions during compaction."
+    }
+  }
+}

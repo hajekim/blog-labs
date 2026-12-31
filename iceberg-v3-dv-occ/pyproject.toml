@@ -1,0 +1,15 @@
+[project]
+name = "iceberg-v3-dv-occ"
+version = "0.1.0"
+description = "Reproducible Apache Iceberg v2 MoR vs v3 Deletion Vectors and OCC conflict separation lab"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

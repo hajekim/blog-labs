@@ -1,0 +1,223 @@
+{
+  "apiVersion": "v1",
+  "kind": "PodList",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "bare-nginx-0",
+        "namespace": "default",
+        "labels": {
+          "app": "nginx"
+        }
+      },
+      "spec": {
+        "nodeName": "worker-node-001",
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "registry.k8s.io/nginx-slim:0.24",
+            "ports": [
+              {
+                "containerPort": 80,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "podIP": "10.244.1.15"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-api-7f9b8c6d5e-k9x2p",
+        "namespace": "commerce-prod",
+        "labels": {
+          "app.kubernetes.io/name": "checkout-api",
+          "app.kubernetes.io/managed-by": "argocd",
+          "security.istio.io/tlsMode": "istio"
+        },
+        "annotations": {
+          "sidecar.istio.io/status": "{\"initContainers\":[\"istio-init\"],\"containers\":[\"istio-proxy\"]}",
+          "prometheus.io/scrape": "true",
+          "instrumentation.opentelemetry.io/inject-sdk": "true"
+        },
+        "managedFields": [
+          {
+            "manager": "kube-controller-manager",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:labels": {
+                  "f:app.kubernetes.io/name": {},
+                  "f:pod-template-hash": {}
+                },
+                "f:ownerReferences": {
+                  ".": {},
+                  "k:{\"uid\":\"99999999-8888-7777-6666-555555555555\"}": {}
+                }
+              },
+              "f:spec": {
+                "f:containers": {
+                  "k:{\"name\":\"app\"}": {
+                    ".": {},
+                    "f:env": {},
+                    "f:image": {},
+                    "f:livenessProbe": {},
+                    "f:readinessProbe": {},
+                    "f:resources": {
+                      "f:limits": {
+                        "f:cpu": {},
+                        "f:memory": {}
+                      },
+                      "f:requests": {
+                        "f:cpu": {},
+                        "f:memory": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "manager": "istio-sidecar-injector",
+            "operation": "Apply",
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  "f:sidecar.istio.io/status": {}
+                },
+                "f:labels": {
+                  "f:security.istio.io/tlsMode": {}
+                }
+              },
+              "f:spec": {
+                "f:containers": {
+                  "k:{\"name\":\"istio-proxy\"}": {
+                    ".": {},
+                    "f:args": {},
+                    "f:env": {},
+                    "f:image": {},
+                    "f:volumeMounts": {}
+                  }
+                },
+                "f:initContainers": {
+                  "k:{\"name\":\"istio-init\"}": {}
+                }
+              }
+            }
+          },
+          {
+            "manager": "argocd-application-controller",
+            "operation": "Apply",
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:metadata": {
+                "f:annotations": {
+                  "f:argocd.argoproj.io/tracking-id": {},
+                  "f:checksum/config": {},
+                  "f:prometheus.io/scrape": {}
+                },
+                "f:labels": {
+                  "f:app.kubernetes.io/managed-by": {},
+                  "f:app.kubernetes.io/part-of": {},
+                  "f:app.kubernetes.io/version": {}
+                }
+              }
+            }
+          },
+          {
+            "manager": "kubelet",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "subresource": "status",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                "f:conditions": {
+                  "k:{\"type\":\"ContainersReady\"}": {},
+                  "k:{\"type\":\"Initialized\"}": {},
+                  "k:{\"type\":\"PodScheduled\"}": {},
+                  "k:{\"type\":\"Ready\"}": {}
+                },
+                "f:containerStatuses": {},
+                "f:hostIP": {},
+                "f:phase": {},
+                "f:podIP": {},
+                "f:startTime": {}
+              }
+            }
+          },
+          {
+            "manager": "gke-neg-controller",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "subresource": "status",
+            "fieldsType": "FieldsV1",
+            "fieldsV1": {
+              "f:status": {
+                "f:conditions": {
+                  "k:{\"type\":\"cloud.google.com/load-balancer-neg-ready\"}": {
+                    ".": {},
+                    "f:lastTransitionTime": {},
+                    "f:status": {},
+                    "f:type": {}
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "gke-prod-pool-c4d-0042",
+        "containers": [
+          {
+            "name": "app",
+            "image": "us-central1-docker.pkg.dev/example-prod/platform/app:v2026.12.31",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "4Gi"
+              }
+            }
+          },
+          {
+            "name": "istio-proxy",
+            "image": "us-central1-docker.pkg.dev/example-prod/istio/proxyv2:1.25.0"
+          },
+          {
+            "name": "otel-collector",
+            "image": "us-central1-docker.pkg.dev/example-prod/platform/otel-collector:v0.118.0"
+          }
+        ],
+        "readinessGates": [
+          {
+            "conditionType": "cloud.google.com/load-balancer-neg-ready"
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.128.0.42",
+        "podIP": "10.244.42.19"
+      }
+    }
+  ]
+}

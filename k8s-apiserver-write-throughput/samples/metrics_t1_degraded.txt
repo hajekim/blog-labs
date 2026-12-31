@@ -1,0 +1,20 @@
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated, even if freed.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total 1.402000e+12
+# HELP apiserver_watch_cache_consistent_read_total Counter of consistent read requests served by watch cache.
+# TYPE apiserver_watch_cache_consistent_read_total counter
+apiserver_watch_cache_consistent_read_total{fallback="false",group="",resource="pods"} 112000
+apiserver_watch_cache_consistent_read_total{fallback="true",group="",resource="pods"} 1810
+# HELP apiserver_watch_cache_read_wait_seconds Histogram of time waiting for watch cache to catch up.
+# TYPE apiserver_watch_cache_read_wait_seconds histogram
+apiserver_watch_cache_read_wait_seconds_bucket{group="",resource="pods",le="0.1"} 108000
+apiserver_watch_cache_read_wait_seconds_bucket{group="",resource="pods",le="3"} 112900
+apiserver_watch_cache_read_wait_seconds_bucket{group="",resource="pods",le="+Inf"} 113800
+apiserver_watch_cache_read_wait_seconds_sum{group="",resource="pods"} 4250.0
+apiserver_watch_cache_read_wait_seconds_count{group="",resource="pods"} 113800
+# HELP apiserver_watch_cache_watcher_stalls_total Counter of watcher stalls handled by watch cache.
+# TYPE apiserver_watch_cache_watcher_stalls_total counter
+apiserver_watch_cache_watcher_stalls_total{group="",resource="pods"} 18
+# HELP apiserver_terminated_watchers_total Counter of forcefully terminated watchers.
+# TYPE apiserver_terminated_watchers_total counter
+apiserver_terminated_watchers_total{group="",resource="pods"} 26
