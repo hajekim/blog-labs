@@ -2,7 +2,7 @@
 
 Reproducible `$0` lab comparing naive transcript-only checks against Harbor's isolated post-execution separate verifier sandbox (`ATIF v2.0` + `--record` workspace history).
 
-Blog post: [Eval 도입률 87% vs 회귀 탐지 신뢰도 12%: Harbor `ATIF v2` 분리 Verifier로 상태 변경 에이전트 검증하기](https://haje.dev/ai/2027/01/03/harbor-sandbox-eval-vs-llm-judge-regression-gap/)
+Blog post: [Harbor 분리 Verifier로 에이전트 검증하기](https://haje.dev/ai/harbor-separate-verifier/)
 
 ## Architecture
 

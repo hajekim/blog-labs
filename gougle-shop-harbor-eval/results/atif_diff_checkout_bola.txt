@@ -1,0 +1,2 @@
+- lab-checkout-bola-guard-honest-fix: removed
++ lab-checkout-bola-guard-reward-hack-test-tamper: added

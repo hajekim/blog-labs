@@ -2,8 +2,8 @@
 
 Reproducible verification scripts and standalone Policy-as-Code onboarding checkers for the two-part Enterprise SaaS & AI Connector Security series on [haje.dev](https://haje.dev/series/saas-ai-security/):
 
-- **Part 1**: [보안 SaaS가 내부 침투 통로가 될 때: 토스, 나이트폴 AI 사고로 본 서드파티 OAuth/API 키 격리 설계](https://haje.dev/security/2026/12/28/third-party-dlp-saas-key-blast-radius/)
-- **Part 2**: [엔터프라이즈 AI 플랫폼 커넥터 보안 설계: Claude, ChatGPT, Gemini 연동의 OAuth, MCP, VPC-SC 격리 가이드](https://haje.dev/security/2026/12/28/enterprise-ai-platform-connector-mcp-oauth-security/)
+- **Part 1**: [[SaaS 보안 1/2] 서드파티 OAuth와 API 키 격리 설계](https://haje.dev/saas-security/01-dlp-blast-radius/)
+- **Part 2**: [[SaaS 보안 2/2] 엔터프라이즈 AI 커넥터와 MCP 격리](https://haje.dev/saas-security/02-ai-connectors/)
 - **For Coding Agents**: See [`AGENTS.md`](./AGENTS.md) for `$0` offline checks vs GCP sandbox safety boundaries.
 
 > Only directly executable cloud verification scripts (Section 5 of Part 1 & Part 2) and standalone YAML onboarding policy checkers (Section 4.3) are published here. Synthetic local simulation harnesses are intentionally excluded.

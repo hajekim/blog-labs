@@ -2,7 +2,7 @@
 
 Reproducible local Docker lab (`apache/iceberg-rest-fixture:1.10.1` + `apache/spark:3.5.4-scala2.12-java17-python3-ubuntu`) comparing Apache Iceberg Format Version 2 Merge-on-Read (MoR) positional deletes against Format Version 3 Puffin Deletion Vectors, legacy reader compatibility (`1.6.1`), and OCC conflict separation (`ValidationException` vs `CommitFailedException`).
 
-- Blog post: [Iceberg v3 Deletion Vectors와 OCC 커밋 충돌: 읽기 개선, 쓰기 RMW, 동시성 한계 분리 테스트](https://haje.dev/data/2027/01/02/iceberg-v3-deletion-vectors-vs-occ-conflicts/)
+- Blog post: [Iceberg v3 Deletion Vectors와 OCC 충돌 경계](https://haje.dev/data/iceberg-v3-dv-occ/)
 
 ## Architecture
 

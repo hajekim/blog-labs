@@ -2,8 +2,8 @@
 
 Reproducible Java DataStream Break-and-Fix job (`FlinkOpsPlaybookJob`), REST API metric runner, and GKE `FlinkDeployment` manifests for the two-part Apache Flink Production Playbook series on [haje.dev](https://haje.dev/series/apache-flink/):
 
-- **Part 1**: [[Apache Flink 실전 1/2] 3대 장애 Break-and-Fix, 메모리 모델, Flink SQL 튜닝](https://haje.dev/data/2026/12/27/flink-production-3-failure-modes-break-and-fix/)
-- **Part 2**: [[Apache Flink 실전 2/2] E2E 2PC, Savepoint, 3 AM 런북과 GKE, ForSt](https://haje.dev/data/2026/12/28/flink-production-2-e2e-savepoint-oncall-gke-forst/)
+- **Part 1**: [[Apache Flink 1/2] 3대 장애 복구와 메모리, SQL 튜닝](https://haje.dev/apache-flink/01-failure-modes/)
+- **Part 2**: [[Apache Flink 2/2] E2E 2PC, Savepoint와 GKE 운영](https://haje.dev/apache-flink/02-savepoint-gke/)
 - **For Coding Agents**: See [`AGENTS.md`](./AGENTS.md) for `$0` offline checks vs optional GCS/GKE boundaries.
 
 ## Lab Components

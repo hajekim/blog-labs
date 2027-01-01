@@ -1,7 +1,7 @@
 # Kubernetes `kube-apiserver` Write Throughput & Go GC Ceiling Audit Lab
 
 Reproducible `$0` offline audit suite and real Go (`k8s.io/api v0.38.0`) allocation benchmarks accompanying the blog post:
-- **Blog Post**: [Kubernetes v1.38 kube-apiserver 쓰기 병목과 Go GC 6-8 GB/s 천장: Sticky Degradation 대응과 진단](https://haje.dev/cloud/2027/01/01/k8s-v138-apiserver-write-throughput-and-gc-ceiling/)
+- **Blog Post**: [kube-apiserver 쓰기 병목과 Go GC 천장](https://haje.dev/cloud/k8s-apiserver-gc-ceiling/)
 - **For Coding Agents**: See [`AGENTS.md`](./AGENTS.md)
 
 ## Architecture Overview
