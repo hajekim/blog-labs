@@ -1,6 +1,6 @@
 """Workspace bootstrapper for the 3-plane Gougle Retail AI Platform.
 
-Links existing sibling checkouts (../b2e, ../b2c, ../recsys)
+Links existing sibling checkouts (../part1-b2e, ../part2-b2c, ../part3-recsys)
 or clones them from GitHub into ./repos/ without duplicating source trees.
 """
 

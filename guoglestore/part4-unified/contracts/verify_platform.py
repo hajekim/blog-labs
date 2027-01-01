@@ -124,7 +124,7 @@ def verify_runtime_contracts() -> list[str]:
 
 
 def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = None) -> list[str]:
-    """Check parity against sibling lab directories (../b2e, ../b2c, ../recsys)."""
+    """Check parity against sibling lab directories (../part1-b2e, ../part2-b2c, ../part3-recsys)."""
     errors: list[str] = []
 
     if manifest:
@@ -145,7 +145,7 @@ def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = 
                         f"Sibling {plane['local_dir']} HEAD={head} differs from manifest pinned_commit={plane['pinned_commit']}"
                     )
 
-    shop_proj = sandbox_root / "b2c" / "shop_data" / "projection.py"
+    shop_proj = sandbox_root / "part2-b2c" / "shop_data" / "projection.py"
     if shop_proj.is_file():
         src = shop_proj.read_text(encoding="utf-8")
         for var_name, expected in (
@@ -162,7 +162,7 @@ def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = 
                         f"{var_name} drift vs b2c: diff={sibling_keys.symmetric_difference(expected)}"
                     )
 
-    style_api = sandbox_root / "recsys" / "style_api" / "app.py"
+    style_api = sandbox_root / "part3-recsys" / "style_api" / "app.py"
     if style_api.is_file():
         src = style_api.read_text(encoding="utf-8")
         if '"/api/recommend"' not in src:

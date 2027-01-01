@@ -2,7 +2,7 @@
 
 > **Monorepo Guardrails (`hajekim/blog-labs`)**: Read [`../AGENTS.md`](../AGENTS.md) first. Stay inside `gougle-shop/`, run `$0` offline `uv run pytest -v` first, parameterize cloud IDs via `GOOGLE_CLOUD_PROJECT="[YOUR_PROJECT_ID]"`, and require explicit user confirmation before any paid GCP call or resource mutation.
 
-Companion B2C customer-facing shopping agent to B2E [`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2e), unified on **LangChain 1.7.1 + LangGraph 1.3.6 + `langchain-google-genai` 4.6.1** (single agent runtime stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor without reading external blog posts first.
+Companion B2C customer-facing shopping agent to B2E [`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/part1-b2e), unified on **LangChain 1.7.1 + LangGraph 1.3.6 + `langchain-google-genai` 4.6.1** (single agent runtime stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor without reading external blog posts first.
 
 ## 1. Repository Map (Verified Paths)
 
