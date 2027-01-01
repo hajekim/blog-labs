@@ -10,13 +10,13 @@ Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (co
 - **LangGraph Tool-Triggered Escalation, Real-Time SSE & Multi-Instance Checkpointer (`shop_agent/`)**: `intent_router` (zero hardcoded Korean query keywords; only unambiguous B2E/IDOR/price-override pre-check routes straight to `gemini-3.8-flash`, while all normal discovery/O4O/bundle turns enter `fast_agent` [`gemini-3.5-flash-lite`] at 0 extra LLM hops) → async ReAct `agent <-> tools` (`ToolNode` + `StructuredTool` via `asyncio.to_thread`, `normalize_channel_id()` defensive alias normalization, `MAX_TOOL_ROUNDS=5`, `recursion_limit=20`) → `tool_escalator` (dynamically escalates synthesis to `gemini-3.8-flash` `thinking_level="low"` when `quote_my_return`, `compare_products`, `get_verified_reviews`, or suspicious UGC reviews trigger) → generalized deterministic `output_guard` (wire-level buffering on security/poisoned-review turns), streaming `tool_status`, eager `ui_card`, and non-thought `text_delta` via `graph.astream(stream_mode=["messages", "updates"], durability="exit")`, backed by custom `FirestoreCheckpointSaver(BaseCheckpointSaver)` (`langgraph_checkpoints`, transactional writes, tool-pair-safe 700KB cap, 24h native UTC TTL).
 - **Hardened B2C Edge & 4-Layer Security**: Customer-scoped `idempotency_key` (BOLA-proof), proxy-hop-aware `X-Forwarded-For` (`TRUSTED_PROXY_HOPS`) IP + session `429` rate limiting across chat/products/auth, header + chunked streaming `32KB` `413` body guard, fail-closed `SESSION_SECRET` / `PG_WEBHOOK_SECRET`, `<untrusted_customer_review>` UGC isolation (5 poisoned red-team reviews), and Customer-in-the-Loop REST-only checkout/recall submission.
 
-## 6-Part Engineering Series (Korean)
-1. [1편: B2E에서 B2C로, 신뢰 경계 절단과 카탈로그 프로젝션](https://haje.dev/guogleshop/01-projection/)
-2. [2편: 한국어 리테일 Hybrid RRF 검색, 상품 비교 카드와 4방식 Ablation](https://haje.dev/guogleshop/02-search/)
-3. [3편: Zero-Trust 가격, 부분반품, PG 비동기 상태 머신과 Firestore 핫 SKU 경합 테스트](https://haje.dev/guogleshop/03-transactions/)
-4. [4편: LangGraph 2티어 라우팅, 실시간 SSE GenUI와 멀티 인스턴스 Firestore 체크포인터](https://haje.dev/guogleshop/04-streaming/)
-5. [5편: 4중 보안 레드팀 Ablation, 2티어 모델 라우팅 최적화와 B2C 유닛 이코노믹스](https://haje.dev/guogleshop/05-redteam-perf/)
-6. [6편: 서울 Cloud Run 서버리스 배포, 18항목 검증과 B2E+B2C 통합 리테일 AI 참조 아키텍처](https://haje.dev/guogleshop/06-architecture/)
+## Part 2 of GuogleStore Retail AI Series (B2C, 6 Posts)
+1. [[구오글스토어 B2C 1/6] B2E에서 B2C로, 신뢰 경계 분리](https://haje.dev/guogleshop/01-projection/)
+2. [[구오글스토어 B2C 2/6] 한국어 하이브리드 RRF 검색과 비교 UX](https://haje.dev/guogleshop/02-search/)
+3. [[구오글스토어 B2C 3/6] Zero-Trust 정산과 PG 비동기 상태 머신](https://haje.dev/guogleshop/03-transactions/)
+4. [[구오글스토어 B2C 4/6] 실시간 SSE 스트리밍과 멀티턴 체크포인터](https://haje.dev/guogleshop/04-streaming/)
+5. [[구오글스토어 B2C 5/6] 4중 보안 검증, 힐클라이밍과 유닛 이코노믹스](https://haje.dev/guogleshop/05-redteam-perf/)
+6. [[구오글스토어 B2C 6/6] 서버리스 배포와 B2E+B2C 통합 참조 아키텍처](https://haje.dev/guogleshop/06-architecture/)
 
 ## Quickstart (Zero-Billing Local Verification)
 ```bash

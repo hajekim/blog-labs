@@ -1,6 +1,6 @@
 # GougleStyle (`gougle-style`): Hybrid Fashion AI Recommendation System
 
-Companion repository for the 5-part Korean fashion RecSys architecture series (`[구오글스타일 RecSys 1/5]` - `5/5`).
+Companion repository for Part 3 (AI Recommendation Model, `[구오글스토어 추천 1/6]` - `6/6`) of the unified [GuogleStore Retail AI series](https://haje.dev/series/guoglestore/).
 
 Demonstrates how **Classic ML** (`implicit` ALS, PyTorch Two-Tower, Calibrated LightGBM), **Multimodal Image Embeddings** (OpenCLIP ViT-B-32 / Vertex AI `gemini-embedding-2`), **Decision Models** (LinUCB / Thompson Sampling + Multi-Objective Slate Optimizer), and **LLMs** (Gemini offline attribute tagging + triggered Top-20 outfit reranking) fit together in a leak-free 4-window fashion benchmark.
 
