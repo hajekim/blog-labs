@@ -1,6 +1,6 @@
 # GuogleShop (`gougle-shop`) — Korean Retail B2C AI Shopping Agent
 
-Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (companion to B2E [`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/part1-b2e), unified on the same **LangChain 1.7 + LangGraph 1.3** stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor via [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md).
+Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (companion to B2E [`blog-labs/guoglestore/part1-b2e`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/part1-b2e), unified on the same **LangChain 1.7 + LangGraph 1.3** stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor via [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md).
 
 ## Architecture Highlights
 - **Strict B2E→B2C Trust Boundary & Projection (`shop_data/projection.py`)**: Explicit 17-field public allowlist and fail-fast `ProjectionLeakError` gate wired directly into `seed_firestore.py`, stripping `300` confidential B2E ledger fields (`cost_krw`, `supplier_id`, `wholesale_margin_pct`, `internal_settlement_note`, `warehouse_bin_code`) across 60 SKUs plus customer-only OKF v0.3 policies (`okf_customer_bundle/`).
