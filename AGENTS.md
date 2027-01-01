@@ -4,7 +4,7 @@ This repository hosts self-contained, reproducible labs for technical blog posts
 
 ## Working Rules
 
-1. **Stay inside the target lab directory.** Each top-level directory (`<lab>/`) has its own `pyproject.toml`, `uv.lock`, tests, and scripts. Do not share virtual environments across labs.
+1. **Stay inside the target lab directory.** Each lab directory (`<lab>/` or grouped series `<series>/<part>/`, e.g. `guoglestore/b2e/`) has its own `pyproject.toml`, `uv.lock`, tests, and scripts. Do not share virtual environments across labs.
 2. **Read before running.** Before executing any command in `<lab>/`, read `<lab>/AGENTS.md` and `<lab>/README.md`.
 3. **Verify offline first.** Run the lab's `$0` offline `pytest` suite (and any local read-only CLI checks) before discussing or attempting cloud execution.
 

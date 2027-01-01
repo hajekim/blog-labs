@@ -1,8 +1,8 @@
 # `gougle-shop-harbor-eval`
 
-2-track, `$0` local Docker + offline lab applying **Harbor (`0.32.0`)** `environment_mode = "separate"` and **ATIF (`2.0.0`)** to real [`gougle-shop`](../gougle-shop/) commerce regressions and B2C runtime eval overhead boundaries.
+2-track, `$0` local Docker + offline lab applying **Harbor (`0.32.0`)** `environment_mode = "separate"` and **ATIF (`2.0.0`)** to real [`gougle-shop`](../b2c/) commerce regressions and B2C runtime eval overhead boundaries.
 
-- **Blog Post**: [[구오글스토어 검증 확장] B2C 쇼핑몰에 Harbor Eval 적용해 보기](https://haje.dev/ai/gougle-shop-harbor-eval/) ([GuogleStore Series Part 5](https://haje.dev/series/guoglestore/))
+- **Blog Post**: [[구오글스토어 검증 확장] B2C 쇼핑몰에 Harbor Eval 적용해 보기](https://haje.dev/guoglestore/harbor-eval/gougle-shop-harbor-eval/) ([GuogleStore Series Part 5](https://haje.dev/series/guoglestore/))
 - **Cost / Mode**: `$0` offline `pytest` verification + `$0` local Docker (`harbor run -e docker --record`)
 
 ## Architecture

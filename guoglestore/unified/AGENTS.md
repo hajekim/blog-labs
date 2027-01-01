@@ -32,6 +32,6 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 
 | Plane | Repo | Default Local Port | Local Test Gate |
 | :--- | :--- | :---: | :--- |
-| **B2E** | `https://github.com/hajekim/blog-labs/tree/main/gougle-store` | `8080` | `pytest tests/ -v` (62 tests) + `dbt build --target duckdb` |
-| **B2C** | `https://github.com/hajekim/blog-labs/tree/main/gougle-shop` | `8081` | `pytest tests/ -v` (21 tests) + `python -m eval.run_b2c_eval` (10 checks) |
-| **RecSys** | `https://github.com/hajekim/blog-labs/tree/main/gougle-style` | `8082` | `pytest tests/ -v` (4 tests) |
+| **B2E** | `https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2e` | `8080` | `pytest tests/ -v` (62 tests) + `dbt build --target duckdb` |
+| **B2C** | `https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2c` | `8081` | `pytest tests/ -v` (21 tests) + `python -m eval.run_b2c_eval` (10 checks) |
+| **RecSys** | `https://github.com/hajekim/blog-labs/tree/main/guoglestore/recsys` | `8082` | `pytest tests/ -v` (4 tests) |

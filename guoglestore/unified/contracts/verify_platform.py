@@ -124,7 +124,7 @@ def verify_runtime_contracts() -> list[str]:
 
 
 def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = None) -> list[str]:
-    """Check parity against sibling lab directories (../gougle-store, ../gougle-shop, ../gougle-style)."""
+    """Check parity against sibling lab directories (../b2e, ../b2c, ../recsys)."""
     errors: list[str] = []
 
     if manifest:
@@ -145,7 +145,7 @@ def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = 
                         f"Sibling {plane['local_dir']} HEAD={head} differs from manifest pinned_commit={plane['pinned_commit']}"
                     )
 
-    shop_proj = sandbox_root / "gougle-shop" / "shop_data" / "projection.py"
+    shop_proj = sandbox_root / "b2c" / "shop_data" / "projection.py"
     if shop_proj.is_file():
         src = shop_proj.read_text(encoding="utf-8")
         for var_name, expected in (
@@ -154,21 +154,21 @@ def verify_sibling_parity(sandbox_root: Path, manifest: dict[str, Any] | None = 
         ):
             m = re.search(rf"{var_name}.*?\{{(.*?)\}}", src, re.S)
             if not m:
-                errors.append(f"Could not parse {var_name} from sibling gougle-shop")
+                errors.append(f"Could not parse {var_name} from sibling b2c")
             else:
                 sibling_keys = set(re.findall(r'"([a-z0-9_]+)"', m.group(1)))
                 if sibling_keys != set(expected):
                     errors.append(
-                        f"{var_name} drift vs gougle-shop: diff={sibling_keys.symmetric_difference(expected)}"
+                        f"{var_name} drift vs b2c: diff={sibling_keys.symmetric_difference(expected)}"
                     )
 
-    style_api = sandbox_root / "gougle-style" / "style_api" / "app.py"
+    style_api = sandbox_root / "recsys" / "style_api" / "app.py"
     if style_api.is_file():
         src = style_api.read_text(encoding="utf-8")
         if '"/api/recommend"' not in src:
-            errors.append("Expected POST /api/recommend route in sibling gougle-style/style_api/app.py")
+            errors.append("Expected POST /api/recommend route in sibling recsys/style_api/app.py")
         if '"margin_rate"' not in src:
-            errors.append("Expected margin_rate field in sibling gougle-style/style_api/app.py")
+            errors.append("Expected margin_rate field in sibling recsys/style_api/app.py")
 
     return errors
 

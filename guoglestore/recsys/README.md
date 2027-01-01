@@ -14,7 +14,7 @@ Demonstrates how **Classic ML** (`implicit` ALS, PyTorch Two-Tower, Calibrated L
 ## Zero-Billing Local Quickstart
 ```bash
 git clone https://github.com/hajekim/blog-labs.git
-cd blog-labs/gougle-style
+cd blog-labs/guoglestore/recsys
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev]"
 

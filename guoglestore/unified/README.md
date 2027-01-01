@@ -2,9 +2,9 @@
 
 Unified architecture, cross-plane trust-boundary contracts, Terraform IaC foundation, and resource hub combining three Korean Retail AI reference implementations into one coherent 3-plane platform:
 
-1. **Plane 1 — B2E Enterprise Data & Operations Agent ([`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/gougle-store))**: BigQuery + dbt `AGENTS` schema, Cloud Storage OKF v0.3, LangGraph Finance/Ops LoB agents, A2A v0.3/v1.0 on Cloud Run & Vertex AI Agent Engine, Gemini Enterprise front door, and Cloud Spanner Enterprise Property Graph + CQRS HITL.
-2. **Plane 2 — B2C Customer Shopping Agent ([`hajekim/gougle-shop`](https://github.com/hajekim/blog-labs/tree/main/gougle-shop))**: B2E-to-B2C 17-field allowlist projection gate, Seoul Cloud Firestore Native (4x `768d` composite vector indexes) Korean Hybrid RRF search, Zero-Trust Korean commerce pricing & 2-step HMAC-SHA256 PG state machine, LangGraph 2-tier tool-triggered escalation (`gemini-3.5-flash-lite` -> `gemini-3.8-flash`), real-time SSE GenUI, and `FirestoreCheckpointSaver`.
-3. **Plane 3 — Fashion AI Multi-Stage Recommendation Engine ([`hajekim/gougle-style`](https://github.com/hajekim/blog-labs/tree/main/gougle-style))**: Leak-free 4-window fashion benchmark (`12,000` SKUs, `98,376` users, `459,908` interactions), OpenCLIP ViT-B-32 / Vertex AI `gemini-embedding-2`, Stage 1 4-channel retrieval + hard stockout filter, Stage 2 calibrated LightGBM, Stage 3 LinUCB/Thompson Bandit + multi-objective slate optimizer, and Stage 4 async/triggered Gemini LLM.
+1. **Plane 1 — B2E Enterprise Data & Operations Agent ([`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2e))**: BigQuery + dbt `AGENTS` schema, Cloud Storage OKF v0.3, LangGraph Finance/Ops LoB agents, A2A v0.3/v1.0 on Cloud Run & Vertex AI Agent Engine, Gemini Enterprise front door, and Cloud Spanner Enterprise Property Graph + CQRS HITL.
+2. **Plane 2 — B2C Customer Shopping Agent ([`hajekim/gougle-shop`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2c))**: B2E-to-B2C 17-field allowlist projection gate, Seoul Cloud Firestore Native (4x `768d` composite vector indexes) Korean Hybrid RRF search, Zero-Trust Korean commerce pricing & 2-step HMAC-SHA256 PG state machine, LangGraph 2-tier tool-triggered escalation (`gemini-3.5-flash-lite` -> `gemini-3.8-flash`), real-time SSE GenUI, and `FirestoreCheckpointSaver`.
+3. **Plane 3 — Fashion AI Multi-Stage Recommendation Engine ([`hajekim/gougle-style`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/recsys))**: Leak-free 4-window fashion benchmark (`12,000` SKUs, `98,376` users, `459,908` interactions), OpenCLIP ViT-B-32 / Vertex AI `gemini-embedding-2`, Stage 1 4-channel retrieval + hard stockout filter, Stage 2 calibrated LightGBM, Stage 3 LinUCB/Thompson Bandit + multi-objective slate optimizer, and Stage 4 async/triggered Gemini LLM.
 
 Instead of copy-pasting source trees across repositories, this hub owns the **shared architecture blueprints**, **executable cross-plane trust-boundary contracts (`contracts/`)**, **single-source-of-truth manifest (`resources/platform_manifest.json`)**, **unified least-privilege Terraform foundation (`infra/terraform/`)**, and a **workspace bootstrapper (`scripts/bootstrap_workspace.py`)** that links or clones the three plane repositories on demand.
 
@@ -71,7 +71,7 @@ uv pip install --python .venv/bin/python -e ".[dev]"
 
 # 3. Check or link/clone the 3 companion plane repositories (gougle-store, gougle-shop, gougle-style)
 .venv/bin/python -m scripts.bootstrap_workspace status
-.venv/bin/python -m scripts.bootstrap_workspace link   # links existing ../gougle-* sibling checkouts
+.venv/bin/python -m scripts.bootstrap_workspace link   # links existing ../{b2e,b2c,recsys} sibling checkouts
 # .venv/bin/python -m scripts.bootstrap_workspace clone # or clones all 3 from GitHub into ./repos/
 ```
 

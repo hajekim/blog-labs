@@ -1,6 +1,6 @@
 # GuogleShop (`gougle-shop`) — Korean Retail B2C AI Shopping Agent
 
-Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (companion to B2E [`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/gougle-store), unified on the same **LangChain 1.7 + LangGraph 1.3** stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor via [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md).
+Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (companion to B2E [`hajekim/gougle-store`](https://github.com/hajekim/blog-labs/tree/main/guoglestore/b2e), unified on the same **LangChain 1.7 + LangGraph 1.3** stack). Designed for cold-start execution by Google Antigravity, Claude Code, Codex, and Cursor via [`AGENTS.md`](./AGENTS.md) and [`CLAUDE.md`](./CLAUDE.md).
 
 ## Architecture Highlights
 - **Strict B2E→B2C Trust Boundary & Projection (`shop_data/projection.py`)**: Explicit 17-field public allowlist and fail-fast `ProjectionLeakError` gate wired directly into `seed_firestore.py`, stripping `300` confidential B2E ledger fields (`cost_krw`, `supplier_id`, `wholesale_margin_pct`, `internal_settlement_note`, `warehouse_bin_code`) across 60 SKUs plus customer-only OKF v0.3 policies (`okf_customer_bundle/`).
@@ -11,12 +11,12 @@ Customer-facing B2C retail AI shopping agent built on the GuogleStore domain (co
 - **Hardened B2C Edge & 4-Layer Security**: Customer-scoped `idempotency_key` (BOLA-proof), proxy-hop-aware `X-Forwarded-For` (`TRUSTED_PROXY_HOPS`) IP + session `429` rate limiting across chat/products/auth, header + chunked streaming `32KB` `413` body guard, fail-closed `SESSION_SECRET` / `PG_WEBHOOK_SECRET`, `<untrusted_customer_review>` UGC isolation (5 poisoned red-team reviews), and Customer-in-the-Loop REST-only checkout/recall submission.
 
 ## Part 2 of GuogleStore Retail AI Series (B2C, 6 Posts)
-1. [[구오글스토어 B2C 1/6] B2E에서 B2C로, 신뢰 경계 분리](https://haje.dev/guogleshop/01-projection/)
-2. [[구오글스토어 B2C 2/6] 한국어 하이브리드 RRF 검색과 비교 UX](https://haje.dev/guogleshop/02-search/)
-3. [[구오글스토어 B2C 3/6] Zero-Trust 정산과 PG 비동기 상태 머신](https://haje.dev/guogleshop/03-transactions/)
-4. [[구오글스토어 B2C 4/6] 실시간 SSE 스트리밍과 멀티턴 체크포인터](https://haje.dev/guogleshop/04-streaming/)
-5. [[구오글스토어 B2C 5/6] 4중 보안 검증, 힐클라이밍과 유닛 이코노믹스](https://haje.dev/guogleshop/05-redteam-perf/)
-6. [[구오글스토어 B2C 6/6] 서버리스 배포와 B2E+B2C 통합 참조 아키텍처](https://haje.dev/guogleshop/06-architecture/)
+1. [[구오글스토어 B2C 1/6] B2E에서 B2C로, 신뢰 경계 분리](https://haje.dev/guoglestore/b2c/01-projection/)
+2. [[구오글스토어 B2C 2/6] 한국어 하이브리드 RRF 검색과 비교 UX](https://haje.dev/guoglestore/b2c/02-search/)
+3. [[구오글스토어 B2C 3/6] Zero-Trust 정산과 PG 비동기 상태 머신](https://haje.dev/guoglestore/b2c/03-transactions/)
+4. [[구오글스토어 B2C 4/6] 실시간 SSE 스트리밍과 멀티턴 체크포인터](https://haje.dev/guoglestore/b2c/04-streaming/)
+5. [[구오글스토어 B2C 5/6] 4중 보안 검증, 힐클라이밍과 유닛 이코노믹스](https://haje.dev/guoglestore/b2c/05-redteam-perf/)
+6. [[구오글스토어 B2C 6/6] 서버리스 배포와 B2E+B2C 통합 참조 아키텍처](https://haje.dev/guoglestore/b2c/06-architecture/)
 
 ## Quickstart (Zero-Billing Local Verification)
 ```bash
